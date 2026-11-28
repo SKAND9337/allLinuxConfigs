@@ -27,7 +27,6 @@ spawn-sh-at-startup "uwsm app -- clipse --listen"
 // spawn-at-startup "uwsm app -- flameshot"
 
 
-
 //-----------------
 //--INPUT DEVICES--
 //-----------------
@@ -52,6 +51,7 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
+
 //----------
 //--CURSOR--
 //----------
@@ -59,7 +59,6 @@ cursor {
     xcursor-theme "Marathon-bold"
     xcursor-size 32
 }
-
 
 
 //---------------
@@ -140,6 +139,7 @@ layer-rule {
     geometry-corner-radius 16
 }
 
+
 //----------------
 //--WINDOW RULES--
 //----------------
@@ -201,7 +201,6 @@ window-rule {
     match app-id="flameshot"
     open-floating true
 }
-
 
 
 //---------------
@@ -308,10 +307,9 @@ binds {
 }
 
 
-
 //--------------
 //--ANIMATIONS--
-//-------------
+//--------------
 animations {
 	workspace-switch {
 	    spring damping-ratio=0.67 stiffness=340 epsilon=0.0001
@@ -459,14 +457,14 @@ vec4 resize_color(vec3 c, vec3 sz) {
 }
 
 
+
+
+//-----------------
+//--NOCTALIA SYNC--
+//-----------------
+include "noctalia.kdl"
+
 layer-rule {
         match namespace="^noctalia-backdrop"
         place-within-backdrop true
 }
-
-
-
-
-
-
-include "noctalia.kdl"
