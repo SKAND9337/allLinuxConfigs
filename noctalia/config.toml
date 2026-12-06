@@ -1,32 +1,35 @@
 [accessibility]
-ui_scale = 1.2000000104308128
+ui_scale = 1.1500000096857548
 
 [audio]
 enable_sounds = true
-sound_volume = 0.39999999105930328
+sound_volume = 0.3999999910593033
 
 [backdrop]
-blur_intensity = 0.44999998994171619
+blur_intensity = 0.549999987706542
 enabled = true
-tint_intensity = 0.64999998547136784
+tint_intensity = 0.549999987706542
 
 [bar]
 order = [ "Main" ]
 
     [bar.Main]
     auto_hide = true
-    background_opacity = 0.14999999664723873
-    border = "primary"
-    border_width = 2.0
+    background_opacity = 0.09999999776482582
+    border = "secondary"
+    border_width = 2.5
     capsule = true
-    capsule_border = "on_hover"
-    capsule_opacity = 0.39999999105930328
-    capsule_radius = 9
-    capsule_thickness = 0.74999998696148396
-    center = [ "launcher", "workspaces", "widget" ]
+    capsule_border = "primary"
+    capsule_border_width = 1.5
+    capsule_opacity = 0.24999999441206455
+    capsule_padding = 8.0
+    capsule_radius = 11
+    capsule_thickness = 0.7599999867379665
+    center = [ "group:g2", "workspaces", "widget" ]
     contact_shadow = true
-    end = [ "notifications", "date", "volume", "battery", "network", "control-center", "session" ]
-    font_family = "Geist Mono"
+    end = [ "notifications", "date", "volume", "battery", "network" ]
+    font_family = "GoogleSansCode NF"
+    font_scale = 1.1999999806284904
     font_weight = 600
     layer = "overlay"
     margin_edge = 4
@@ -35,7 +38,7 @@ order = [ "Main" ]
     radius = 15
     reserve_space = false
     scale = 1.4500000141561031
-    start = [ "tracker", "wallpaper", "media", "tray", "privacy" ]
+    start = [ "tracker", "group:g1", "media", "tray", "privacy" ]
     thickness = 50
     widget_spacing = 7
 
@@ -44,17 +47,43 @@ order = [ "Main" ]
         scroll_down = "volume-down"
         scroll_up = "volume-up"
 
+        [[bar.Main.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "primary"
+        border_width = 1.5
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "wallpaper", "wallhaven" ]
+        opacity = 0.25
+        padding = 8.0
+        radius = 11.0
+
+        [[bar.Main.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "primary"
+        border_width = 1.5
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "bar", "ocr" ]
+        opacity = 0.25
+        padding = 8.0
+        radius = 11.0
+
 [battery]
 warning_threshold = 25
 
 [brightness]
-minimum_brightness = 0.99999997764825821
+minimum_brightness = 0.9999999776482582
 
 [calendar]
 
 [control_center]
-hidden_tabs = [ "monitor", "power" ]
-width = 680
+hidden_tabs = [ "media", "audio", "monitor", "power", "network", "notifications" ]
+width = 730
 
     [control_center.calendar]
     show_events_card = false
@@ -80,12 +109,10 @@ width = 680
 [desktop_widgets]
 schema_version = 2
 widget_order = [
-    "desktop-widget-0000000000000004",
-    "desktop-widget-0000000000000003",
-    "desktop-widget-0000000000000002",
-    "desktop-widget-0000000000000005",
-    "desktop-widget-0000000000000007",
-    "desktop-widget-0000000000000006"
+    "desktop-widget-000000000000000e",
+    "desktop-widget-000000000000000f",
+    "desktop-widget-0000000000000010",
+    "desktop-widget-0000000000000011"
 ]
 
     [desktop_widgets.grid]
@@ -106,7 +133,7 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
         background = true
-        background_opacity = 0.080000000000000002
+        background_opacity = 0.08
         background_padding = 11
         background_radius = 24
         center_text = true
@@ -196,14 +223,97 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
         background = false
-        bar_width = 0.80000000000000004
+        bar_width = 0.8
         bloom_intensity = 0.75
         inner_diameter = 0.30000000000000004
         ring_opacity = 0.30000000000000004
         rotation_speed = 1.2000000000000002
-        sensitivity = 0.90000000000000002
+        sensitivity = 0.9
         visualization_mode = "all"
-        wave_thickness = 0.90000000000000002
+        wave_thickness = 0.9
+
+    [desktop_widgets.widget.desktop-widget-000000000000000e]
+    box_height = 216.0
+    box_width = 360.0
+    cx = 228.0
+    cy = 888.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000e.settings]
+        background_opacity = 0.18
+        background_padding = 0
+        background_radius = 24
+        font_family = ""
+        shadow = true
+        stat = "cpu_usage"
+        stat2 = "cpu_temp"
+
+    [desktop_widgets.widget.desktop-widget-000000000000000f]
+    box_height = 72.0
+    box_width = 264.0
+    cx = 168.0
+    cy = 108.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-000000000000000f.settings]
+        background = true
+        background_opacity = 0.15
+        background_padding = 10
+        background_radius = 24
+        center_text = true
+        clock_style = "digital"
+        font_family = "DejaVu Serif"
+        format = "{:%I:%M:%S%p}"
+        shadow = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000010]
+    box_height = 456.0
+    box_width = 456.0
+    cx = 1692.0
+    cy = 852.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000010.settings]
+        background = false
+        bar_width = 0.6000000000000001
+        bloom_intensity = 0.55
+        fade_when_idle = true
+        inner_diameter = 0.5
+        ring_opacity = 0.0
+        rotation_speed = 0.7000000000000001
+        sensitivity = 1.3
+        visualization_mode = "all"
+        wave_thickness = 0.7
+
+    [desktop_widgets.widget.desktop-widget-0000000000000011]
+    box_height = 432.0
+    box_width = 1056.0
+    cx = 960.0
+    cy = 864.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "h465855hgg/lyrics:desktop"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000011.settings]
+        background = false
+        background_color = "primary"
+        background_opacity = 0.0
+        background_padding = 0
+        background_radius = 32
 
 [dock]
 active_scale = 1.1000000163912773
@@ -217,11 +327,11 @@ inactive_opacity = 0.669999985024333
 item_spacing = 14
 launcher_custom_image = "/home/skand/Desktop/SKAND/CACHY_PINK.png"
 launcher_position = "end"
-layer = "overlay"
+layer = "top"
 magnification_scale = 1.6000000089406967
 main_axis_padding = 15
 margin_edge = 10
-pinned = [ "code", "spotify", "org.kde.dolphin", "zen", "vesktop" ]
+pinned = [ "sidra", "ai.opencode.desktop", "dev.noctalia.luciole", "zen", "vesktop" ]
 radius = 24
 reserve_space = false
 show_dots = true
@@ -231,64 +341,61 @@ pre_action_fade_seconds = 0
 
 [location]
 address = "Bhopal, India"
-auto_locate = true
+auto_locate = false
 
 [lockscreen]
-blur_intensity = 0.39999999105930328
+blur_intensity = 0.0
 fingerprint = false
-tint_intensity = 0.44999998994171619
+tint_intensity = 0.09999999776482582
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe" ]
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
-    "lockscreen-login-box@WAYLAND-1",
-    "lockscreen-login-box@winit",
-    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-000000000000002a",
+    "lockscreen-widget-0000000000000015",
+    "lockscreen-widget-0000000000000009",
+    "lockscreen-widget-0000000000000008",
+    "lockscreen-widget-000000000000002c",
     "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-000000000000000a",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-000000000000001b",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-login-box@eDP-1",
     "lockscreen-widget-0000000000000002",
     "lockscreen-widget-0000000000000003",
     "lockscreen-widget-0000000000000004",
-    "lockscreen-widget-0000000000000005"
+    "lockscreen-widget-0000000000000013",
+    "lockscreen-widget-0000000000000019",
+    "lockscreen-widget-000000000000001d",
+    "lockscreen-widget-000000000000001e",
+    "lockscreen-widget-000000000000001f",
+    "lockscreen-widget-0000000000000020",
+    "lockscreen-widget-0000000000000021",
+    "lockscreen-widget-0000000000000026",
+    "lockscreen-widget-0000000000000027",
+    "lockscreen-widget-0000000000000014",
+    "lockscreen-widget-0000000000000028",
+    "lockscreen-widget-000000000000000e",
+    "lockscreen-widget-0000000000000022",
+    "lockscreen-widget-0000000000000007",
+    "lockscreen-widget-000000000000002b",
+    "lockscreen-widget-000000000000002d",
+    "lockscreen-widget-0000000000000029"
 ]
 
     [lockscreen_widgets.grid]
-    cell_size = 32
+    cell_size = 8
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 470.0
-    cy = 872.0
-    output = "WAYLAND-1"
-    placement_height = 1054.0
-    placement_width = 940.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 196.0
-    box_width = 928.0
-    cx = 528.0
-    cy = 922.0
+    box_height = 70.0
+    box_width = 288.0
+    cx = 1428.0
+    cy = 1012.9285888671875
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -296,140 +403,606 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.75
-        background_radius = 8.0
-        center_password_text = false
-        input_opacity = 0.40000000000000002
-        input_radius = 24.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
+        background_color = "on_secondary"
+        background_opacity = 0.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 0.55
+        input_radius = 3.0
+        layout = "compact"
+        show_caps_lock = false
+        show_keyboard_layout = false
         show_login_button = true
-        show_media = true
-        show_session_buttons = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = false
         show_unlock_hint = false
         show_weather = false
 
-    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 470.0
-    cy = 872.0
-    output = "winit"
-    placement_height = 1054.0
-    placement_width = 940.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 96.0
-    box_width = 256.0
-    cx = 480.0
-    cy = 748.0
+    box_height = 40.0
+    box_width = 1104.0
+    cx = 846.3638916015625
+    cy = 208.14109802246094
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.0
-    type = "clock"
+    rotation = -0.2617993950843811
+    type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
-        background_opacity = 0.40000000000000002
+        background = true
+        background_color = "on_surface"
+        background_opacity = 1.0
         background_padding = 9
-        background_radius = 24
+        background_radius = 0
+        font_family = "Google Sans Flex"
+        shadow = false
+        title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 160.0
-    box_width = 640.0
-    cx = 960.0
-    cy = 396.0
+    box_height = 40.0
+    box_width = 1080.0
+    cx = 1037.4578857421875
+    cy = 878.75537109375
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.0
-    type = "audio_visualizer"
+    rotation = -0.2617993950843811
+    type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
-        background = false
-        background_opacity = 0.12
+        background = true
+        background_color = "on_surface"
+        background_opacity = 1.0
         background_padding = 0
-        background_radius = 24
-        bands = 40
-        mirrored = true
-        reversed = false
-        show_when_idle = false
+        background_radius = 0
+        opacity = 1.0
+        shadow = false
+        title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
-    box_height = 96.0
-    box_width = 256.0
-    cx = 192.0
-    cy = 748.0
+    box_height = 40.0
+    box_width = 736.0
+    cx = 418.56396484375
+    cy = 683.3629150390625
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.0
-    type = "weather"
+    rotation = -1.8325958251953125
+    type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
-        background_opacity = 0.40000000000000002
+        background = true
+        background_color = "on_surface"
+        background_opacity = 1.0
         background_padding = 7
-        background_radius = 24
+        background_radius = 0
+        font_family = "Google Sans Flex"
+        shadow = false
+        title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
-    box_height = 512.0
-    box_width = 992.0
-    cx = 960.0
-    cy = 0.0
+    box_height = 40.0
+    box_width = 736.0
+    cx = 1602.939453125
+    cy = 693.6497192382812
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.0
-    type = "h465855hgg/lyrics:desktop"
+    rotation = -1.8325958251953125
+    type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
         background = false
-        background_opacity = 0.91000000000000003
+        background_color = "on_surface"
+        background_opacity = 1.0
+        background_radius = 0
+        shadow = false
+        title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
-    box_height = 448.0
-    box_width = 672.0
-    cx = 1520.0
-    cy = 796.0
+    box_height = 416.0
+    box_width = 1712.0
+    cx = 601.50341796875
+    cy = 10.987152099609375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        background = true
+        background_color = "surface"
+        background_opacity = 0.8
+        background_padding = 13
+        background_radius = 0
+        color = "surface"
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 416.0
+    box_width = 1712.0
+    cx = 1164.8365478515625
+    cy = 1078.5511474609375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background_color = "on_secondary"
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 48.0
+    box_width = 240.0
+    cx = 221.87725830078125
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        background = false
+        color = "secondary"
+        font_family = "Architects Daughter"
+        format = "{:%A, %d %b}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
+    box_height = 160.0
+    box_width = 272.0
+    cx = 232.07142639160156
+    cy = 595.5265502929688
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000008.settings]
+        background = false
+        background_color = "shadow"
+        background_opacity = 0.1
+        center_text = false
+        color = "primary"
+        font_family = ""
+        format = "{:%H:%M}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
+    box_height = 736.0
+    box_width = 640.0
+    cx = 91.6583251953125
+    cy = 770.2825927734375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
+        background_color = "on_secondary"
+        background_opacity = 0.8
+        background_radius = 0
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000a]
+    box_height = 736.0
+    box_width = 872.0
+    cx = 1890.4669189453125
+    cy = 289.318603515625
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000a.settings]
+        background_color = "outline_variant"
+        background_radius = 0
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000e]
+    box_height = 168.0
+    box_width = 400.0
+    cx = 347.098388671875
+    cy = 822.9102172851562
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 1.3089969158172607
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000e.settings]
+        background = false
+        background_opacity = 1.0
+        background_radius = 10
+        hide_when_no_media = true
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000013]
+    box_height = 8.0
+    box_width = 592.0
+    cx = 262.9493103027344
+    cy = 227.52586364746094
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000013.settings]
+        background_color = "on_surface"
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000014]
+    box_height = 8.0
+    box_width = 352.0
+    cx = 108.96176147460938
+    cy = 213.41583251953125
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 2.879793405532837
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000014.settings]
+        background_color = "on_surface_variant"
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000015]
+    box_height = 88.0
+    box_width = 352.0
+    cx = 688.155029296875
+    cy = 907.9471435546875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000015.settings]
+        background = false
+        background_color = "on_secondary"
+        background_opacity = 1.0
+        background_radius = 32
+        bands = 7
+        centered = false
+        color_1 = "primary"
+        color_2 = "tertiary"
+        mirrored = true
+        reversed = true
+        show_when_idle = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000019]
+    box_height = 8.0
+    box_width = 592.0
+    cx = 1796.4527587890625
+    cy = 716.5386962890625
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000019.settings]
+        background = true
+        background_color = "on_surface"
+        background_padding = 0
+        background_radius = 0
+        color = "primary"
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001b]
+    box_height = 56.0
+    box_width = 288.0
+    cx = 1425.50341796875
+    cy = 1013.94140625
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
-    type = "calendar"
+    type = "label"
 
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
-        background_opacity = 0.23999999999999999
-        background_padding = 13
-        background_radius = 24
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001b.settings]
+        background_color = "outline_variant"
+        background_radius = 12
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001d]
+    box_height = 40.0
+    box_width = 40.0
+    cx = 549.8986206054688
+    cy = 647.7579956054688
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001d.settings]
+        background = true
+        background_color = "hover"
+        background_opacity = 1.0
+        background_radius = 5
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001e]
+    box_height = 80.0
+    box_width = 80.0
+    cx = 449.33837890625
+    cy = 420.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001e.settings]
+        background = true
+        background_color = "tertiary"
+        background_opacity = 1.0
+        background_radius = 5
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001f]
+    box_height = 80.0
+    box_width = 80.0
+    cx = 449.33837890625
+    cy = 420.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.5235987901687622
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001f.settings]
+        background = true
+        background_color = "secondary"
+        background_opacity = 1.0
+        background_radius = 5
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000020]
+    box_height = 80.0
+    box_width = 80.0
+    cx = 449.33837890625
+    cy = 420.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -1.0471975803375244
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000020.settings]
+        background = true
+        background_color = "on_primary_container"
+        background_opacity = 1.0
+        background_radius = 5
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000021]
+    box_height = 40.0
+    box_width = 40.0
+    cx = 612.0
+    cy = 407.5770263671875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000021.settings]
+        background_color = "secondary_container"
+        background_opacity = 1.0
+        background_padding = 0
+        background_radius = 32
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000022]
+    box_height = 56.0
+    box_width = 336.0
+    cx = 701.1279296875
+    cy = 966.2958374023438
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000022.settings]
+        background = false
+        background_color = "on_secondary"
+        background_opacity = 0.14
+        background_padding = 0
+        background_radius = 0
+        color = "primary"
+        description = "Welcome Back!"
+        font_family = "Rouge Script"
+        opacity = 0.7000000000000001
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000026]
+    box_height = 40.0
+    box_width = 40.0
+    cx = 1152.494873046875
+    cy = 291.6565246582031
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -1.3089969158172607
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000026.settings]
+        background_color = "primary"
+        background_opacity = 1.0
+        background_radius = 32
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000027]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 1417.7906494140625
+    cy = 693.0128173828125
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -2.356194496154785
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000027.settings]
+        background_color = "secondary"
+        background_opacity = 1.0
+        background_radius = 5
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000028]
+    box_height = 80.0
+    box_width = 320.0
+    cx = 467.09912109375
+    cy = 275.951904296875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000028.settings]
+        background = false
+        color = "secondary"
+        description = "L    O    C    K    E    D"
+        shadow = false
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000029]
+    box_height = 352.0
+    box_width = 736.0
+    cx = 1448.0
+    cy = 410.9871826171875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 1.3089969158172607
+    type = "h465855hgg/lyrics:desktop"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000029.settings]
+        background = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002a]
+    box_height = 104.0
+    box_width = 360.0
+    cx = 682.2208251953125
+    cy = 899.1844482421875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002a.settings]
+        background = false
+        background_color = "on_secondary"
+        background_opacity = 1.0
+        background_radius = 32
+        bands = 7
+        centered = false
+        color_1 = "secondary"
+        color_2 = "tertiary_container"
+        mirrored = true
+        reversed = true
+        show_when_idle = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002b]
+    box_height = 8.0
+    box_width = 792.0
+    cx = 1168.4581298828125
+    cy = 86.35604095458984
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002b.settings]
+        background = true
+        background_color = "tertiary"
+        background_padding = 0
+        background_radius = 0
+        color = "primary"
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002c]
+    box_height = 200.0
+    box_width = 656.0
+    cx = 1372.5357666015625
+    cy = 427.5770263671875
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 1.3089969158172607
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002c.settings]
+        background = true
+        background_color = "secondary_container"
+        background_opacity = 0.24
+        background_padding = 0
+        background_radius = 0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002d]
+    box_height = 8.0
+    box_width = 408.0
+    cx = 1279.337158203125
+    cy = 458.00537109375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -1.8325958251953125
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002d.settings]
+        background = true
+        background_color = "secondary_container"
+        background_padding = 0
+        background_radius = 0
+        color = "primary"
+        title = ""
 
 [notification]
-background_opacity = 0.69999998435378075
+background_opacity = 0.6999999843537807
+layer = "overlay"
 offset_x = 35
 offset_y = 43
 position = "top_center"
+scale = 1.1000000089406967
+width = 310
 
 [osd]
-background_opacity = 0.33999999240040779
+background_opacity = 0.3399999924004078
+hide_delay_ms = 900
 offset_y = 80
 position = "bottom_center"
 scale = 1.1000000089406967
@@ -439,16 +1012,16 @@ client_id = "47970"
 client_secret = "D7ci88H8su0px3lcdfxZLVkqpvuVDfkOrS0EQjsJ"
 library_layer = "overlay"
 
-[plugin_settings."noctalia/mpvpaper"]
-video_directory = "/home/skand/Pictures/WALLPAPERS"
+[plugin_settings."fel/ocr"]
+psm = "3"
 
-[plugin_settings."noctalia/wallpaper_depth"]
-auto_generate = false
-feather = 20
-threshold = 20
+[plugin_settings."nicomaure/agy"]
+show_label = false
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = "tyBm8bz1MpfCVIVayxYGBhZaOlQGrD31"
 
 [plugin_settings."yuuto/arch-updater"]
-assume_yes = true
 aur_helper = "paru"
 auto_check_hours = 1
 check_arch_news = false
@@ -463,7 +1036,7 @@ update_mode = "background"
 
 [plugins]
 auto_update = "all"
-enabled = [ "h465855hgg/lyrics", "noctalia/translator", "cleboost/anilist", "yuuto/arch-updater" ]
+enabled = [ "noctalia/wallhaven", "nicomaure/agy", "yuuto/arch-updater", "cleboost/anilist", "fel/ocr", "h465855hgg/lyrics" ]
 
     [[plugins.source]]
     kind = "git"
@@ -482,11 +1055,12 @@ enabled = [ "h465855hgg/lyrics", "noctalia/translator", "cleboost/anilist", "yuu
 
 [shell]
 avatar_path = "/home/skand/Pictures/PFPs/SZAYEL1.png"
+card_borders = false
 clipboard_auto_paste = "ctrl_v"
 clipboard_enabled = false
 clipboard_keep_from_closed_apps = false
 corner_radius_scale = 1.2000000178813934
-font_family = "Geist Mono"
+font_family = "GoogleSansCode NFM SemiBold"
 input_borders = false
 lang = "en"
 launch_apps_custom_command = "uwsm app -- $CMD"
@@ -494,7 +1068,6 @@ password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
 time_format = "{:%H:%M:%S}"
-ui_scale = 1.350000012665987
 
     [shell.animation]
     speed = 1.3000000193715096
@@ -514,9 +1087,13 @@ ui_scale = 1.350000012665987
         global = true
 
     [shell.panel]
+    border_color = "secondary"
+    border_width = 4.0
     clipboard_position = "auto"
     control_center_placement = "floating"
+    floating_offset = 9
     launcher_position = "auto"
+    list_item_background = true
     open_near_click_control_center = true
     open_near_click_launcher = true
     open_near_click_session = true
@@ -538,21 +1115,21 @@ ui_scale = 1.350000012665987
         countdown_seconds = 3.0
         enabled = true
         shortcut = "KP_1"
-        variant = "ghost"
+        variant = "outline"
 
         [[shell.session.actions]]
         action = "reboot"
         countdown_seconds = 3.0
         enabled = true
         shortcut = "KP_2"
-        variant = "ghost"
+        variant = "outline"
 
         [[shell.session.actions]]
         action = "logout"
         countdown_seconds = 3.0
         enabled = true
         shortcut = "KP_3"
-        variant = "ghost"
+        variant = "outline"
 
         [[shell.session.actions]]
         action = "shutdown"
@@ -568,26 +1145,28 @@ ui_scale = 1.350000012665987
         enabled = true
         label = "Firmware"
         shortcut = "KP_5"
-        variant = "outline"
+        variant = "secondary"
 
     [shell.shadow]
-    alpha = 0.68999998457729816
+    alpha = 0.6899999845772982
     direction = "down_right"
 
 [theme]
-builtin = "Kanagawa"
-community_palette = "Occult Umbral"
+builtin = "Dracula"
+community_palette = "Cyberpunk"
+custom_palette = "yhwach-10-vib"
 mode = "dark"
-pure_black_dark = true
+pure_black_dark = false
 shell_mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+wallpaper_scheme = "vibrant"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "emacs", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "niri", "qt" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
-        "zen-browser",
-        "telegram",
+        "opencode",
+        "sidra",
+        "sonora",
         "micro",
         "obsidian",
         "vscode",
@@ -595,36 +1174,33 @@ wallpaper_scheme = "m3-tonal-spot"
         "steam",
         "rofi",
         "obs",
+        "seanime",
         "hyprtoolkit"
     ]
 
-        [theme.templates.user.superfile]
-        input_path = "$XDG_CONFIG_HOME/noctalia/templates/superfile.toml"
-        output_path = "$XDG_CONFIG_HOME/superfile/theme/noctalia.toml"
-
 [wallpaper]
 directory = "/home/skand/Pictures/WALLPAPERS"
-edge_smoothness = 0.34999999217689037
-transition = [ "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
+edge_smoothness = 0.3499999921768904
+transition = [ "crt", "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "vortex", "wipe", "zoom" ]
 transition_duration = 1300
 transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 60
+    interval_seconds = 80
     recursive = false
 
     [wallpaper.default]
-    path = "/home/skand/Pictures/WALLPAPERS/BB1.png"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 18.png"
 
     [wallpaper.last]
-    path = "/home/skand/Pictures/WALLPAPERS/BB1.png"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 18.png"
 
     [wallpaper.monitors.WAYLAND-1]
     path = "/home/skand/Pictures/WALLPAPERS/P3R.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/skand/Pictures/WALLPAPERS/BB1.png"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 18.png"
 
     [wallpaper.monitors.winit]
     path = "/home/skand/Pictures/WALLPAPERS/INOUE 3.png"
@@ -733,18 +1309,6 @@ transition_on_startup = true
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/MIKU 1.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-fruit-salad"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/Artorias 1.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "vibrant"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/BB1.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
@@ -752,12 +1316,6 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/BRANDofSacrifice.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-tonal-spot"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/LUCY 3.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
 
@@ -790,12 +1348,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/GRIMMJOW 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "vibrant"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/MIKU 3.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -865,12 +1417,6 @@ transition_on_startup = true
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/V.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-fruit-salad"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/YHWACH 2.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-fruit-salad"
@@ -928,12 +1474,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/GENI 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/SoC 1.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "faithful"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -1000,12 +1540,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/YHWACH 3.png"
     theme_mode = "dark"
     wallpaper_scheme = "vibrant"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/INOUE 3.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -1110,10 +1644,10 @@ transition_on_startup = true
     wallpaper_scheme = "m3-rainbow"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
+    community_palette = "Zenbones"
+    palette_source = "community"
     path = "/home/skand/Pictures/WALLPAPERS/DENJI 1.png"
     theme_mode = "dark"
-    wallpaper_scheme = "vibrant"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -1207,12 +1741,6 @@ transition_on_startup = true
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/SM 3.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "faithful"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/SM 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
@@ -1232,12 +1760,6 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/SEKIRO 2.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "vibrant"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/SENGOKU.png"
     theme_mode = "dark"
     wallpaper_scheme = "vibrant"
 
@@ -1291,12 +1813,6 @@ transition_on_startup = true
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/CP ADAM.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "vibrant"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/ERGOPROXY1.png"
     theme_mode = "dark"
     wallpaper_scheme = "vibrant"
@@ -1312,12 +1828,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/GIN 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/ULQ1.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -1360,12 +1870,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/RETSU 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "faithful"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/REZE 1.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -1482,12 +1986,6 @@ transition_on_startup = true
     wallpaper_scheme = "m3-fruit-salad"
 
     [[wallpaper.favorite]]
-    builtin_palette = "Dracula"
-    palette_source = "builtin"
-    path = "/home/skand/Pictures/WALLPAPERS/P3R.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/GOATHIME 3.png"
     theme_mode = "dark"
@@ -1584,12 +2082,6 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/2B 3.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "soft"
-
-    [[wallpaper.favorite]]
     builtin_palette = "Dracula"
     palette_source = "builtin"
     path = "/home/skand/Pictures/WALLPAPERS/POWER 1.png"
@@ -1668,12 +2160,6 @@ transition_on_startup = true
     wallpaper_scheme = "vibrant"
 
     [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/Chigo 20.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "faithful"
-
-    [[wallpaper.favorite]]
     community_palette = "Vesper"
     palette_source = "community"
     path = "/home/skand/Pictures/WALLPAPERS/Chigo 21.png"
@@ -1702,12 +2188,6 @@ transition_on_startup = true
     path = "/home/skand/Pictures/WALLPAPERS/D4C 1.png"
     theme_mode = "dark"
     wallpaper_scheme = "dysfunctional"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/skand/Pictures/WALLPAPERS/YHWACH 10.png"
-    theme_mode = "dark"
-    wallpaper_scheme = "faithful"
 
     [[wallpaper.favorite]]
     community_palette = "Horizon"
@@ -1796,12 +2276,6 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     community_palette = "Aura"
     palette_source = "community"
-    path = "/home/skand/Pictures/WALLPAPERS/SENJOU 1.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    community_palette = "Aura"
-    palette_source = "community"
     path = "/home/skand/Pictures/WALLPAPERS/86 6.png"
     theme_mode = "dark"
 
@@ -1835,9 +2309,697 @@ transition_on_startup = true
     theme_mode = "dark"
     wallpaper_scheme = "vibrant"
 
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ULQ2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2077NC.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/REI 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/D 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Aura"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/LUCY 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Mizuki-Akiyama"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/REZE 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Rosey AMOLED"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TETO 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/YANG 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/FLAME LILLIES.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-rainbow"
+
+    [[wallpaper.favorite]]
+    community_palette = "Murasaki"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/codeGeass 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Osaka jade"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ADO 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Osaka jade"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/YHWACH 11.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Atuel"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/OGURI CAP 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Spiderman"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/SM 3.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "ADW"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/Artorias 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ADO 6.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Catppuccin Macchiato Mauve"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/Violet 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Horizon"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/LUCY 3.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Zenbones"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/YHWACH 12.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Zenbones"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/YHWACH 13.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/YHWACH 10.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Murasaki"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 3.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Mine"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 25.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ADO 7.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/REZERO 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Vesper"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 9.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/RYUKO 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Zenbones"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MARIN 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/KISUKE 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Nord"
+    palette_source = "builtin"
+    path = "/home/skand/Pictures/WALLPAPERS/ORV 12.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2B 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2B 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Murasaki"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 4.png"
+    theme_mode = "light"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/JOJO 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/RUKIA 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-tonal-spot"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2077V.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-fruit-salad"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2077ADAM.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/2B 5.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ULQ1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ORV 13.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    community_palette = "Doomed"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ORV 14.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Doomed"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/P3R.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Breeze"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 8.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 10.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 26.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/LUCY 5.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/RUKIA 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ZARAKI 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/GACHIAKUTA 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Matecito"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/YORU 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "SeaBed"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 1b.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/GATARI 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Aura"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/GATARI 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Norman Muted"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/BLEACH.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MAKORA 1.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Horizon"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TO BE HERO X 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Heartbox"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 11.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 12.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 13.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ERGOPROXY2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    community_palette = "Mizuki-Akiyama"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/GIN 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ARCANE 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 14.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Tomorrow"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/YATOKAMI 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Cream"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/GATARI 6.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/UMA 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/YNU 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "One"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MCAFE 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/JOHNNY 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Zenbones"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/SoC 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Doomed"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/SEKIRO 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Spiderman"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TG 4.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Murasaki"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ORV 15.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Solarized Osaka"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TETO 3.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Gruber Darker"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/D 3.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Gruber Darker"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/INVINCIBLE 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/TETO 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/JUGO 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Heartbox"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ARCANE 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/GYRO 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 27.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/TETO 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/86 7.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Jiva"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/GENI 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MISC 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Macaron"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ZERO TWO 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/SEKIRO 5.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/DENJI 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/D 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MISC 4.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 16.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    community_palette = "Norman"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 15.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Frutilla"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/RENJI 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Garnet"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TG 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/MISC 5.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/BRS 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/BRS 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/REZE 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    community_palette = "Heartbox"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ULTAKILL 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/KURISU 8.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/BRS 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "NaySayer"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 17.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Jiva"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TAKT 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Mizuki-Akiyama"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/ISSHIN 1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/D 2.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Tokyo Night Moon"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/TAKT 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Chocolatada"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ORV 16.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/codeGeass 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/Chigo 20.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+[widget.bar]
+scale = 1.05
+type = "nicomaure/agy:bar"
+
+[widget.battery]
+show_tooltip = true
+
 [widget.media]
 font_family = "Cinzel"
 font_weight = 600
+
+[widget.ocr]
+type = "fel/ocr:ocr"
 
 [widget.privacy]
 color = "error"
@@ -1848,6 +3010,9 @@ icon_spacing = 3
 [widget.tracker]
 glyph = "brand-youtube"
 type = "cleboost/anilist:tracker"
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallpaper.actions]
 right = "wallpaper-random"

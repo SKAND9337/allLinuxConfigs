@@ -1,5 +1,5 @@
 [accessibility]
-font_scale = 0.949999988079071
+font_scale = 1.0
 high_contrast = false
 ui_scale = 1.149999976158142
 
@@ -21,7 +21,74 @@ enabled = true
 tint_intensity = 0.550000011920929
 
 [bar]
-order = [ "Main" ]
+order = [ "InfoBar", "Main" ]
+
+    [bar.InfoBar]
+    auto_hide = false
+    auto_hide_delay_ms = 0
+    auto_hide_reserve_space = false
+    background_opacity = 0.19999998807907104
+    border = "tertiary"
+    border_width = 2.0
+    capsule = true
+    capsule_border = "tertiary_container"
+    capsule_border_width = 1.5
+    capsule_fill = "primary_container"
+    capsule_foreground = "on_secondary_container"
+    capsule_opacity = 0.3999999761581421
+    capsule_padding = 4.0
+    capsule_thickness = 0.6499999761581421
+    center = [ "workspaces", "settings" ]
+    compositor_blur = false
+    concave_edge_corners = true
+    contact_shadow = false
+    enabled = true
+    end = [ "privacy", "tray" ]
+    font_family = "ESPACION"
+    font_scale = 0.9099999666213989
+    font_weight = 700
+    hover_highlight = true
+    layer = "top"
+    margin_edge = 4
+    margin_ends = 210
+    margin_opposite_edge = 0
+    padding = 20
+    panel_overlap = 1
+    position = "right"
+    radius = 25
+    radius_bottom_left = 25
+    radius_bottom_right = 25
+    radius_top_left = 25
+    radius_top_right = 25
+    reserve_space = false
+    scale = 1.600000023841858
+    shadow = true
+    show_on_workspace_switch = false
+    show_tooltip = true
+    smart_auto_hide = true
+    start = [ "wallhaven_2", "group:g2" ]
+    thickness = 50
+    widget_spacing = 10
+
+        [bar.InfoBar.dead_zone]
+        click_through = false
+
+            [bar.InfoBar.dead_zone.actions]
+            scroll_down = "brightness-down"
+            scroll_up = "brightness-up"
+
+        [[bar.InfoBar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "tertiary_container"
+        border_width = 1.5
+        enabled = true
+        fill = "primary_container"
+        foreground = "on_secondary_container"
+        id = "g2"
+        members = [ "bar_2", "ocr_2" ]
+        opacity = 0.3999999761581421
+        padding = 4.0
 
     [bar.Main]
     auto_hide = true
@@ -38,12 +105,12 @@ order = [ "Main" ]
     capsule_padding = 8.0
     capsule_radius = 11.0
     capsule_thickness = 0.7599999904632568
-    center = [ "group:g2", "workspaces", "widget" ]
+    center = [ "group:g2", "color_picker", "workspaces", "widget" ]
     compositor_blur = true
     concave_edge_corners = true
     contact_shadow = true
     enabled = true
-    end = [ "notifications", "date", "volume", "battery", "network" ]
+    end = [ "date", "volume", "battery", "network" ]
     font_family = "GoogleSansCode NF"
     font_scale = 1.1999999284744263
     font_weight = 600
@@ -66,7 +133,7 @@ order = [ "Main" ]
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "tracker", "group:g1", "media", "tray", "privacy" ]
+    start = [ "tracker", "wallpaper", "media", "notifications" ]
     thickness = 50
     widget_spacing = 7
 
@@ -75,28 +142,15 @@ order = [ "Main" ]
 
             [bar.Main.dead_zone.actions]
             middle = "exec noctalia msg settings-toggle"
-            scroll_down = "volume-down"
-            scroll_up = "volume-up"
+            scroll_down = "volume-down 5"
+            scroll_up = "volume-up 5"
 
         [[bar.Main.capsule_group]]
         accordion = false
         accordion_direction = "end"
         border = "primary"
         border_width = 1.5
-        enabled = true
-        fill = "surface_container"
-        id = "g1"
-        members = [ "wallpaper", "wallhaven" ]
-        opacity = 0.25
-        padding = 8.0
-        radius = 11.0
-
-        [[bar.Main.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border = "primary"
-        border_width = 1.5
-        enabled = true
+        enabled = false
         fill = "surface_container"
         id = "g2"
         members = [ "bar", "ocr" ]
@@ -115,7 +169,7 @@ connection_notifications = false
 enable_ddcutil = false
 enable_scheduled_brightness = false
 ignore_mmids = []
-minimum_brightness = 1.0
+minimum_brightness = 0.009999999776482582
 scheduled_day_brightness = 1.0
 scheduled_night_brightness = 0.5
 sync_all_monitors = false
@@ -178,7 +232,8 @@ widget_order = [
     "desktop-widget-000000000000000e",
     "desktop-widget-000000000000000f",
     "desktop-widget-0000000000000010",
-    "desktop-widget-0000000000000011"
+    "desktop-widget-0000000000000011",
+    "desktop-widget-0000000000000012"
 ]
 
     [desktop_widgets.grid]
@@ -187,10 +242,10 @@ widget_order = [
     visible = true
 
     [desktop_widgets.widget.desktop-widget-000000000000000e]
-    box_height = 216.0
-    box_width = 360.0
-    cx = 228.0
-    cy = 888.0
+    box_height = 192.0
+    box_width = 312.0
+    cx = 192.0
+    cy = 252.0
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -199,7 +254,7 @@ widget_order = [
     type = "sysmon"
 
         [desktop_widgets.widget.desktop-widget-000000000000000e.settings]
-        background_opacity = 0.18
+        background_opacity = 0.15
         background_padding = 0
         background_radius = 24
         font_family = ""
@@ -231,11 +286,11 @@ widget_order = [
         shadow = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000010]
-    box_height = 456.0
-    box_width = 456.0
-    cx = 1692.0
-    cy = 852.0
-    enabled = true
+    box_height = 408.0
+    box_width = 408.0
+    cx = 1716.0
+    cy = 876.0
+    enabled = false
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -255,10 +310,10 @@ widget_order = [
         wave_thickness = 0.7
 
     [desktop_widgets.widget.desktop-widget-0000000000000011]
-    box_height = 432.0
-    box_width = 1056.0
+    box_height = 408.0
+    box_width = 1080.0
     cx = 960.0
-    cy = 864.0
+    cy = 876.0
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -272,6 +327,32 @@ widget_order = [
         background_opacity = 0.0
         background_padding = 0
         background_radius = 32
+
+    [desktop_widgets.widget.desktop-widget-0000000000000012]
+    box_height = 216.0
+    box_width = 672.0
+    cx = 1812.0
+    cy = 540.0
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -1.5707963705062866
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000012.settings]
+        background = false
+        background_opacity = 0.15
+        background_padding = 8
+        background_radius = 24
+        bands = 36
+        centered = false
+        color_1 = "primary"
+        color_2 = "on_secondary_container"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = true
 
 [dock]
 active_monitor_only = false
@@ -303,7 +384,7 @@ magnification_scale = 1.600000023841858
 main_axis_padding = 15
 margin_edge = 10
 margin_ends = 0
-pinned = [ "sidra", "ai.opencode.desktop", "dev.noctalia.luciole", "zen", "vesktop" ]
+pinned = [ "sonora", "sidra", "ai.opencode.desktop", "dev.noctalia.luciole", "zen", "vesktop" ]
 position = "bottom"
 radius = 24
 radius_bottom_left = 24
@@ -410,18 +491,18 @@ sunset = ""
 
 [lockscreen]
 allow_empty_password = false
-blur_intensity = 0.0
+blur_intensity = 0.19999998807907104
 blurred_desktop = false
 dnd = false
-edge_smoothness = 0.30000001192092896
+edge_smoothness = 0.28999999165534973
 enabled = true
 fingerprint = false
 grace_period_seconds = 0
 lock_before_suspend = true
 monitors = []
 tint_color = "surface"
-tint_intensity = 0.09999999403953552
-transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe" ]
+tint_intensity = 0.14999999105930328
+transition = [ "crt", "melt" ]
 transition_duration = 1500.0
 wallpaper = ""
 
@@ -434,14 +515,11 @@ widget_order = [
     "lockscreen-widget-0000000000000009",
     "lockscreen-widget-0000000000000008",
     "lockscreen-widget-000000000000002c",
-    "lockscreen-widget-0000000000000001",
     "lockscreen-widget-000000000000000a",
     "lockscreen-widget-0000000000000006",
     "lockscreen-widget-000000000000001b",
     "lockscreen-widget-0000000000000005",
     "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003",
     "lockscreen-widget-0000000000000004",
     "lockscreen-widget-0000000000000013",
     "lockscreen-widget-0000000000000019",
@@ -449,7 +527,6 @@ widget_order = [
     "lockscreen-widget-000000000000001e",
     "lockscreen-widget-000000000000001f",
     "lockscreen-widget-0000000000000020",
-    "lockscreen-widget-0000000000000021",
     "lockscreen-widget-0000000000000026",
     "lockscreen-widget-0000000000000027",
     "lockscreen-widget-0000000000000014",
@@ -459,13 +536,49 @@ widget_order = [
     "lockscreen-widget-0000000000000007",
     "lockscreen-widget-000000000000002b",
     "lockscreen-widget-000000000000002d",
-    "lockscreen-widget-0000000000000029"
+    "lockscreen-widget-0000000000000029",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-login-box@WAYLAND-1",
+    "lockscreen-widget-000000000000002e",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-000000000000002f"
 ]
 
     [lockscreen_widgets.grid]
     cell_size = 8
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 480.0
+    cy = 353.5104675292969
+    enabled = true
+    output = "WAYLAND-1"
+    placement_height = 540.0
+    placement_width = 960.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 70.0
@@ -515,18 +628,15 @@ widget_order = [
         background_opacity = 1.0
         background_padding = 9
         background_radius = 0
-        center_text = true
-        clock_style = "digital"
         font_family = "Google Sans Flex"
-        format = "{:%H %M}\\n"
         shadow = false
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 40.0
     box_width = 1080.0
-    cx = 1037.4578857421875
-    cy = 878.75537109375
+    cx = 1039.11328125
+    cy = 877.2269287109375
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -540,13 +650,8 @@ widget_order = [
         background_opacity = 1.0
         background_padding = 0
         background_radius = 0
-        bands = 40
-        image_path = "/home/hikaruu/Downloads/emote/for mc/10.png"
-        mirrored = true
         opacity = 1.0
-        reversed = false
         shadow = false
-        show_when_idle = false
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
@@ -616,7 +721,7 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
     box_height = 416.0
     box_width = 1712.0
-    cx = 1164.8365478515625
+    cx = 1167.3331298828125
     cy = 1078.5511474609375
     enabled = true
     output = "eDP-1"
@@ -633,7 +738,7 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
     box_height = 48.0
     box_width = 240.0
-    cx = 221.87725830078125
+    cx = 215.12039184570312
     cy = 540.0
     enabled = true
     output = "eDP-1"
@@ -653,7 +758,7 @@ widget_order = [
     box_height = 160.0
     box_width = 272.0
     cx = 232.07142639160156
-    cy = 595.5265502929688
+    cy = 592.04931640625
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -664,7 +769,7 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000008.settings]
         background = false
         background_color = "shadow"
-        background_opacity = 0.1
+        background_opacity = 0.0
         center_text = false
         color = "primary"
         font_family = ""
@@ -726,7 +831,6 @@ widget_order = [
         background_radius = 10
         hide_when_no_media = true
         shadow = false
-        title = " "
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000013]
     box_height = 8.0
@@ -768,9 +872,9 @@ widget_order = [
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000015]
     box_height = 88.0
-    box_width = 352.0
-    cx = 688.155029296875
-    cy = 907.9471435546875
+    box_width = 392.0
+    cx = 707.4735717773438
+    cy = 902.770751953125
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -783,14 +887,13 @@ widget_order = [
         background_color = "on_secondary"
         background_opacity = 1.0
         background_radius = 32
-        bands = 7
+        bands = 12
         centered = false
         color_1 = "primary"
         color_2 = "tertiary"
         mirrored = true
         reversed = true
         show_when_idle = false
-        title = " "
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000019]
     box_height = 8.0
@@ -810,17 +913,13 @@ widget_order = [
         background_padding = 0
         background_radius = 0
         color = "primary"
-        glyph = "hyprland"
-        hover_background = "hover"
-        label = " Hyprland"
         title = ""
-        variant = "ghost"
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000001b]
-    box_height = 56.0
-    box_width = 288.0
-    cx = 1425.50341796875
-    cy = 1013.94140625
+    box_height = 40.0
+    box_width = 256.0
+    cx = 1418.02099609375
+    cy = 1005.0550537109375
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -829,15 +928,15 @@ widget_order = [
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-000000000000001b.settings]
-        background_color = "outline_variant"
-        background_radius = 12
+        background_color = "hover"
+        background_radius = 4
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000001d]
     box_height = 40.0
     box_width = 40.0
-    cx = 549.8986206054688
-    cy = 647.7579956054688
+    cx = 680.0
+    cy = 738.2676391601562
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -913,30 +1012,11 @@ widget_order = [
         shadow = false
         title = ""
 
-    [lockscreen_widgets.widget.lockscreen-widget-0000000000000021]
-    box_height = 40.0
-    box_width = 40.0
-    cx = 612.0
-    cy = 407.5770263671875
-    enabled = true
-    output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "label"
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000021.settings]
-        background_color = "secondary_container"
-        background_opacity = 1.0
-        background_padding = 0
-        background_radius = 32
-        title = ""
-
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000022]
     box_height = 56.0
     box_width = 336.0
-    cx = 701.1279296875
-    cy = 966.2958374023438
+    cx = 720.0
+    cy = 962.5275268554688
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -950,7 +1030,7 @@ widget_order = [
         background_opacity = 0.14
         background_padding = 0
         background_radius = 0
-        color = "primary"
+        color = "secondary_container"
         description = "Welcome Back!"
         font_family = "Rouge Script"
         opacity = 0.7000000000000001
@@ -960,8 +1040,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000026]
     box_height = 40.0
     box_width = 40.0
-    cx = 1152.494873046875
-    cy = 291.6565246582031
+    cx = 1182.751708984375
+    cy = 220.3987274169922
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -996,8 +1076,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000028]
     box_height = 80.0
     box_width = 320.0
-    cx = 467.09912109375
-    cy = 275.951904296875
+    cx = 620.90087890625
+    cy = 235.95191955566406
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -1026,12 +1106,14 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000029.settings]
         background = false
+        background_opacity = 0.23
+        background_radius = 0
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000002a]
-    box_height = 104.0
-    box_width = 360.0
-    cx = 682.2208251953125
-    cy = 899.1844482421875
+    box_height = 96.0
+    box_width = 408.0
+    cx = 698.7109375
+    cy = 898.9070434570312
     enabled = true
     output = "eDP-1"
     placement_height = 1080.0
@@ -1044,14 +1126,13 @@ widget_order = [
         background_color = "on_secondary"
         background_opacity = 1.0
         background_radius = 32
-        bands = 7
+        bands = 12
         centered = false
-        color_1 = "secondary"
-        color_2 = "tertiary_container"
+        color_1 = "tertiary_container"
+        color_2 = "primary_container"
         mirrored = true
         reversed = true
         show_when_idle = false
-        title = " "
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000002b]
     box_height = 8.0
@@ -1071,11 +1152,7 @@ widget_order = [
         background_padding = 0
         background_radius = 0
         color = "primary"
-        glyph = "hyprland"
-        hover_background = "hover"
-        label = " Hyprland"
         title = ""
-        variant = "ghost"
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000002c]
     box_height = 200.0
@@ -1115,11 +1192,45 @@ widget_order = [
         background_padding = 0
         background_radius = 0
         color = "primary"
-        glyph = "hyprland"
-        hover_background = "hover"
-        label = " Hyprland"
         title = ""
-        variant = "ghost"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002e]
+    box_height = 96.0
+    box_width = 208.0
+    cx = 215.12039184570312
+    cy = 404.0
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002e.settings]
+        background = false
+        background_color = "secondary"
+        background_opacity = 0.2
+        color = "primary"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002f]
+    box_height = 56.0
+    box_width = 376.0
+    cx = 723.1589965820312
+    cy = 960.6038818359375
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002f.settings]
+        background = false
+        color = "tertiary"
+        description = "Welcome Back!"
+        font_family = "(A) Arslan Wessam B"
+        shadow = false
+        title = ""
 
 [nightlight]
 enabled = false
@@ -1198,19 +1309,10 @@ psm = "3"
 [plugin_settings."nicomaure/agy"]
 show_label = false
 
-[plugin_settings."noctalia/mpvpaper"]
-video_directory = "/home/skand/Pictures/WALLPAPERS"
-
 [plugin_settings."noctalia/wallhaven"]
 api_key = "tyBm8bz1MpfCVIVayxYGBhZaOlQGrD31"
 
-[plugin_settings."noctalia/wallpaper_depth"]
-auto_generate = true
-feather = 20
-threshold = 20
-
 [plugin_settings."yuuto/arch-updater"]
-assume_yes = true
 aur_helper = "paru"
 auto_check_hours = 1
 check_arch_news = false
@@ -1377,10 +1479,7 @@ umbriel_overview_type_to_launch_enabled = false
     [shell.screenshot]
     annotate = false
     append_mode_suffix = true
-    close_on_copy = true
-    close_on_save = true
     confirm_region = false
-    copy_on_close = false
     copy_to_clipboard = true
     directory = "/home/skand/Pictures/Screenshots"
     filename_pattern = ""
@@ -1517,21 +1616,20 @@ swap_pct_activity_threshold = 20.0
 swap_pct_critical_threshold = 80.0
 
 [theme]
-builtin = "Dracula"
-community_palette = "Cyberpunk"
+builtin = "Rosé Pine"
+community_palette = "Mizuki-Akiyama"
 custom_palette = "yhwach-10-vib"
 mode = "dark"
 pure_black_dark = false
 shell_mode = "dark"
-source = "wallpaper"
+source = "community"
 sync_color_scheme = true
 terminal_colors = "palette"
-wallpaper_scheme = "vibrant"
+wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
+    builtin_ids = [ "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
-        "opencode",
         "sidra",
         "sonora",
         "micro",
@@ -1543,23 +1641,11 @@ wallpaper_scheme = "vibrant"
         "obs",
         "seanime",
         "slot-beauty-icons",
+        "cosmic",
         "hyprtoolkit"
     ]
     enable_builtin_templates = true
     enable_community_templates = true
-
-        [theme.templates.user.superfile]
-        compare_to = ""
-        enabled = true
-        hook_async = true
-        index = 0
-        input_path = "$XDG_CONFIG_HOME/noctalia/templates/superfile.toml"
-        output_path = [ "$XDG_CONFIG_HOME/superfile/theme/noctalia.toml" ]
-        output_path_dynamic = ""
-        post_action = ""
-        post_hook = ""
-        pre_hook = ""
-        requires_path = ""
 
 [wallpaper]
 directory = "/home/skand/Pictures/WALLPAPERS"
@@ -1571,13 +1657,13 @@ fill_color = ""
 fill_mode = "crop"
 per_monitor_directories = false
 sync_transitions = true
-transition = [ "crt", "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "vortex", "wipe", "zoom" ]
-transition_duration = 1300.0
+transition = [ "crt", "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "vortex" ]
+transition_duration = 1500.0
 transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 80
+    interval_seconds = 50
     order = "random"
     pause_on_fullscreen = false
     recursive = false
@@ -1597,6 +1683,9 @@ type = "active_window"
 
 [widget.bar]
 scale = 1.05
+type = "nicomaure/agy:bar"
+
+[widget.bar_2]
 type = "nicomaure/agy:bar"
 
 [widget.battery]
@@ -1647,6 +1736,9 @@ type = "sysmon"
 [widget.ocr]
 type = "fel/ocr:ocr"
 
+[widget.ocr_2]
+type = "fel/ocr:ocr"
+
 [widget.output_volume]
 device = "output"
 type = "volume"
@@ -1662,6 +1754,10 @@ type = "privacy"
 stat = "ram_used"
 type = "sysmon"
 
+[widget.settings]
+icon_color = "error_container"
+type = "settings"
+
 [widget.spacer]
 interactive = false
 type = "spacer"
@@ -1675,6 +1771,9 @@ glyph = "brand-youtube"
 type = "cleboost/anilist:tracker"
 
 [widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.wallhaven_2]
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallpaper]
