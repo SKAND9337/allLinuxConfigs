@@ -5,8 +5,7 @@ hotkey-overlay {
     skip-at-startup
     hide-not-bound
 }
-
-
+  
 //---------------
 //--ENVIRONMENT--
 //---------------
@@ -17,9 +16,8 @@ hotkey-overlay {
 //--AUTOSTART--
 //-------------
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Slot-Beauty-Dark-Icons-V-2-Noctalia"
-spawn-sh-at-startup "uwsm app -- easyeffects --gapplication-service"
+spawn-sh-at-startup "uwsm app -- easyeffects -w --service-mode"
 spawn-sh-at-startup "sleep 1 && sh -c /usr/bin/noctalia --daemon"
-spawn-sh-at-startup "uwsm app -- /usr/bin/xdm-app --minimized"
 spawn-sh-at-startup "uwsm app -- vesktop"
 spawn-sh-at-startup "uwsm app -- clipse --listen"
 // spawn-at-startup "uwsm app -- wl-paste --type text --watch cliphist store"
@@ -82,8 +80,8 @@ window-rule {
 //Global Blur
 blur {
     passes 3
-    offset 4.0
-    saturation 1.3
+    offset 3.6
+    saturation 2.0
 }
 
 // Blur shell
@@ -97,7 +95,7 @@ layer-rule {
 window-rule {
     background-effect {
         blur true
-        xray false
+        xray true
     }
 }
 
@@ -242,15 +240,15 @@ binds {
     Menu { spawn "sh" "-c" "noctalia msg 'panel-toggle launcher'"; }
     Mod+L { spawn "sh" "-c" "noctalia msg 'session lock'"; }
     Insert { spawn "sh" "-c" "noctalia msg 'settings-toggle'"; }
-	Mod+Shift+R { spawn "sh" "-c" "/usr/bin/noctalia msg desktop-widgets-edit; /usr/bin/noctalia msg desktop-widgets-exit"; }
+	//Mod+Shift+R { spawn "sh" "-c" "/usr/bin/noctalia msg desktop-widgets-edit; /usr/bin/noctalia msg desktop-widgets-exit"; }
 	
 	// Session Menu
     XF86Launch2 { spawn "sh" "-c" "noctalia msg 'panel-toggle session'"; }
     Pause { spawn "sh" "-c" "noctalia msg 'panel-toggle session'"; }
 
     // Screenshots
-    Print { spawn "noctalia" "msg" "screenshot-annotate"; }
-    Mod+Print { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    Print allow-when-locked=true { spawn "noctalia" "msg" "screenshot-annotate"; }
+    Mod+Print allow-when-locked=true{ spawn "noctalia" "msg" "screenshot-fullscreen"; }
     
     // Focus & Movement
     Mod+Left { focus-column-left; }
