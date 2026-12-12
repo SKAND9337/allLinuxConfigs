@@ -1,0 +1,405 @@
+# Migrated from Niri. See https://docs.noctalia.dev/umbriel/
+
+
+[general]
+show_cheatsheet = false
+autostart = [
+    "gsettings set org.gnome.desktop.interface icon-theme Slot-Beauty-Dark-Icons-V-2-Noctalia",
+    "easyeffects -w --service-mode",
+    "/usr/bin/noctalia -d",
+    "vesktop",
+    "clipse --listen",
+]
+
+
+# Previously loaded by UWSM.
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_PLUGIN_PATH = "/home/skand/.local/lib/qt6/plugins:/usr/lib/qt6/plugins"
+GTK_USE_PORTAL = "1"
+LANG = "en_IN.UTF-8"
+GDK_WAYLAND_DISABLE = "ext_background_effect_manager_v1"
+
+
+[input.keyboard]
+layout = "us"
+numlock_toggle = true
+
+
+[input.mouse]
+sensitivity = -0.345
+natural_scroll = false
+accel_profile = "adaptive"
+scroll_button = "MouseMiddle"
+
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+sensitivity = -0.105
+disable_on_external_mouse = false
+disable_while_typing = false
+scroll_method = "two_finger"
+tap_and_drag = true
+tap_button_map = "left_right_middle"
+
+
+[input.focus]
+follows_mouse_max_scroll = 0.0
+hover_raises = true
+follows_mouse = "always"
+
+[input.cursor]
+theme = "Marathon - bold"
+size = 34
+follows_focus = false
+hide_when_typing = true
+
+
+[layout]
+mode = "scrolling"
+gap = 13
+
+
+[layout.scrolling]
+default_extent_fraction = 0.865
+center_focused = "on_overflow"
+
+
+[[workspace]]
+name = "α"
+
+
+[[workspace]]
+name = "β"
+
+
+[overview]
+zoom = 0.43
+close_buttons = false
+background_blur = true
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+# outer_border_width = 7
+corner_radius = 9
+
+
+[appearance.title_bar]
+mode = "off"
+
+
+[appearance.blur]
+optimized = true
+passes = 3
+radius = 4
+saturation = 1.15
+noise = 0.022
+brightness = 1.0
+contrast = 1.12
+
+
+[appearance.tab_bar]
+style = "titles"
+position = "bottom"
+height = 26
+font = "Espacion 16"
+gap = 7
+tab_gap = 20
+corner_radius = 6
+title_align = "left"
+padding = 24
+hide_when_single = true
+
+
+[appearance.shadow]
+enabled = true
+softness = 160
+offset_x = 4
+offset_y = 3
+
+
+[[window_rule]]
+blur_ignore_alpha = 0.1
+blur = true
+blur_optimized = false
+
+[[window_rule]]
+match.app_id = "UmbrielSharePicker"
+blur_optimized = false
+default_floating = true
+
+[[window_rule]]
+match.app_id = "VSCode"
+opacity = 0.80
+blur = true
+
+[[window_rule]]
+match.app_id = "sonora"
+blur_optimized = true
+default_floating = true
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.6
+
+[[window_rule]]
+match.app_id = "clipse"
+blur_optimized = false
+default_floating = true
+default_floating_size_px = { width = 890, height = 630 }
+
+[[window_rule]]
+match.app_id = "zen"
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "hisaab"
+border_width = 3
+default_floating = true
+default_floating_size_px = { width = 460, height = 650 }
+
+[[window_rule]]
+match.app_id = "^com.mitchellh.ghostty$"
+default_scrolling_extent = 0.75
+
+[[window_rule]]
+match.app_id = '^com\.mitchellh\.ghostty\.ai\-llm$'
+blur_optimized = true
+default_floating = true
+default_floating_size_px = { width = 1520, height = 985 }
+
+[[window_rule]]
+match.app_id = "^vesktop$"
+default_workspace = "α"
+default_floating = true
+default_maximize_to_edges = true
+
+# Match the initial folder title to maximize the window on open.
+[[window_rule]]
+match.app_id = '^dev[.]noctalia[.]luciole$'
+match.title = '^(WALLPAPERS|Screenshots) - Luciole$'
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.app_id = '^dev[.]noctalia[.]luciole$'
+match.is_scratchpad = true
+blur_optimized = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.luciole-chooser$"
+default_floating = true
+default_maximize_to_edges = false
+default_floating_size_px = { width = 1220, height = 785 }
+
+[[window_rule]]
+match.app_id = "org.pulseaudio.pavucontrol"
+default_floating = true
+blur = true
+blur_client_requests = false
+opacity = 0.6
+blur_ignore_alpha = 0.25
+
+[[window_rule]]
+match.app_id = "flameshot"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "dev.noctalia.Noctalia"
+opacity = 0.75
+blur_optimized = false
+default_floating = true
+default_floating_size_px = { width = 1440, height = 970 }
+
+[[layer_rule]]
+match.namespace = "^rofi$"
+blur = true
+dim_behind = 0.55
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^kanjipad$"
+blur = true
+blur_optimized = true
+
+[[layer_rule]]
+match.namespace = "noctalia"
+blur = true
+blur_optimized = false
+blur_popups = true
+blur_ignore_alpha = 0.1
+
+
+[animation]
+enabled = true
+duration_ms = 170
+curve = "easeout"
+
+[animation.windows_move]
+enabled = false
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:2,1150"
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.dim_unfocused]
+enabled = true
+dim = 0.0
+
+[animation.layers]
+enabled = true
+curve = "elastic"
+duration_ms = 270
+
+[animation.windows_drag]
+physics = true
+stiffness = 265.0
+damping = 12.0
+coupling = 50.0
+
+[animation.scratchpad]
+enabled = true
+curve = "elastic"
+dim = 0.55
+duration_ms = 810
+
+[animation.overview]
+curve = "ease"
+duration_ms = 175
+enabled = true
+workspace_curve = "ease"
+
+
+[hot_corners.top_left]
+action = "overview-toggle spread"
+enabled = true
+delay_ms = 60
+
+
+# GUI rule name: Sonora
+[[scratchpad]]
+name = "sonora"
+spawn_when_empty = "sonora"
+hide_when_empty = true
+
+[[scratchpad]]
+name = "ai/llm"
+spawn_when_empty = "ghostty --class=com.mitchellh.ghostty.ai-llm -e codex"
+hide_when_empty = true
+
+[[scratchpad]]
+name = "ss/wp"
+spawn_when_empty = 'dbus-run-session -- sh "$HOME/.config/umbriel/ss-wp-luciole.sh"'
+hide_when_empty = true
+
+[keybinds]
+# TESTING
+"Mod+Shift+W" = { action = "spawn ballpaper --layer", repeat=false }
+
+# App Launchers
+"Ctrl+Shift+Escape" = "spawn kitty -e btop"
+"Ctrl+Alt+T" = "spawn kitty"
+"Ctrl+Alt+G" = "spawn ghostty"
+"Mod+E" = "spawn luciole"
+"Ctrl+Space" = "spawn rofi -show drun"
+"Mod+Ctrl+U" = "spawn ~/.local/bin/free-dictionary-rofi.py"
+"Mod+Shift+U" = "spawn ~/.local/bin/urban-rofi"
+"Mod+F" = "spawn zen-browser"
+"Mod+D" = "spawn vesktop"
+"Mod+Shift+S" = "spawn spotify"
+"XF86Calculator" = "spawn hisaab"
+"Mod+V" = "spawn kitty --class clipse -e clipse"
+"Mod+Period" = "spawn emote"
+"Mod+Shift+K" = "spawn ~/.local/bin/kanjipad-toggle"
+"Ctrl+M" = "spawn voxtype record toggle"
+"Ctrl+Shift+B" = "spawn opencode"
+"Mod+Ctrl+Down" = "window-modify-primary-extent -0.05"
+"Mod+Ctrl+Up" = "window-modify-primary-extent +0.05"
+
+# Scratchpads
+"Mod+S" = "scratchpad-toggle sonora"
+"Mod+C" = "scratchpad-toggle ai/llm"
+"Mod+P" = "scratchpad-toggle ss/wp"
+
+# Window Management
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Q" = "window-close"
+"Mod+M" = "session-quit skip-confirmation"
+"Mod+Shift+V" = "window-toggle-floating"
+"Mod+Ctrl+F" = "window-toggle-maximize-to-edges"
+"Mod+J" = "window-consume-or-expel-left"
+"Mod+Shift+J" = "window-consume-or-expel-right"
+"Mod+X" = { action = "overview-toggle", repeat=true }
+"Mod+O" = { action = "overview-toggle spread", repeat=true }
+
+# Noctalia & System
+"Menu" = "spawn noctalia msg 'panel-toggle launcher'"
+"Mod+L" = "spawn noctalia msg 'session lock'"
+"Insert" = "spawn noctalia msg 'settings-toggle'"
+
+# Session Menu
+"XF86Launch2" = "spawn noctalia msg 'panel-toggle session'"
+"Pause" = "spawn noctalia msg 'panel-toggle session'"
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen --annotate", allow_when_locked=true }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", allow_when_locked=true }
+
+# Focus & Movement
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Ctrl+Alt+Z" = "window-focus-left"
+"Ctrl+Alt+X" = "window-focus-right"
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
+"Mod+0" = "workspace-switch --index 10"
+"Mod+Shift+0" = "column-move-to-workspace --index 10"
+
+# Mouse Bindings
+"Shift+MouseForward" = "window-focus-right"
+"Shift+MouseBack" = "window-focus-left"
+"Mod+MouseForward" = "workspace-next"
+"Mod+MouseBack" = "workspace-previous"
+
+# Media & Hardware Controls
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked=true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked=true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked=true }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked=true }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl -n1 set 2%+", allow_when_locked=true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl -n1 set 2%-", allow_when_locked=true }
+
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked=true }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked=true }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked=true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked=true }
+
+
+[include.optional]
+files = ["noctalia-shaders.toml", "noctalia.toml"]
