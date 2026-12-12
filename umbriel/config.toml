@@ -51,7 +51,7 @@ follows_mouse = "always"
 
 [input.cursor]
 theme = "Marathon - bold"
-size = 34
+size = 32
 follows_focus = false
 hide_when_typing = true
 
@@ -279,10 +279,9 @@ workspace_curve = "ease"
 [hot_corners.top_left]
 action = "overview-toggle spread"
 enabled = true
-delay_ms = 60
+delay_ms = 20
 
 
-# GUI rule name: Sonora
 [[scratchpad]]
 name = "sonora"
 spawn_when_empty = "sonora"
@@ -297,6 +296,7 @@ hide_when_empty = true
 name = "ss/wp"
 spawn_when_empty = 'dbus-run-session -- sh "$HOME/.config/umbriel/ss-wp-luciole.sh"'
 hide_when_empty = true
+
 
 [keybinds]
 # TESTING
@@ -329,6 +329,7 @@ hide_when_empty = true
 
 # Window Management
 "Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Ctrl+Alt+Tab" = "column-focus-tab-next"
 "Mod+Q" = "window-close"
 "Mod+M" = "session-quit skip-confirmation"
 "Mod+Shift+V" = "window-toggle-floating"
@@ -403,3 +404,6 @@ hide_when_empty = true
 
 [include.optional]
 files = ["noctalia-shaders.toml", "noctalia.toml"]
+
+[effects]
+cursor = ""

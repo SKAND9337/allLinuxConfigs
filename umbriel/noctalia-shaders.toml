@@ -13,20 +13,20 @@ files = [
 enabled = true
 
 [animation.windows_in]
-curve = "linear"
-duration_ms = 1100
+curve = "ease"
+duration_ms = 550
 effect = "ghostly-tear-wave"
 enabled = true
 
 [animation.windows_out]
 curve = "linear"
-duration_ms = 700
+duration_ms = 325
 effect = "kzzzt-close"
 enabled = true
 
 [animation.workspaces]
 curve = "linear"
-duration_ms = 1100
+duration_ms = 260
 effect = "workspace-glitch-phase"
 enabled = true
 style = "reveal"
