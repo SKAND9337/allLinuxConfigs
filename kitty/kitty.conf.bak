@@ -7,34 +7,33 @@ disable_ligatures never
 
 
 hide_window_decorations yes
-window_padding_width 8
-scrollback_lines 5000
-scrollbar hovered
-scrollbar_hover_width 1
-scrollbar_handle_opacity 0.5
-scrollbar_radius 0.4
-scrollbar_gap 0.1
-scrollbar_width 0.5
-scrollbar_interactive yes
+window_padding_width 0
+# scrollback_lines 5000
+# scrollbar hovered
+# scrollbar_hover_width 1
+# scrollbar_handle_opacity 0.5
+# scrollbar_radius 0.4
+# scrollbar_gap 0.1
+# scrollbar_width 0.5
+# scrollbar_interactive yes
 
 
-# background_image /home/skand/Pictures/WALLPAPERS/ALT.png
 background_image_layout centered
 background_opacity 0.7
 background_blur 1
 background_tint 0.95
-
-
-cursor_trail_color #40f7ba
+# cursor_trail_color #40f7ba
 cursor_trail 2
-cursor_trail_decay 0.1 0.4
-cursor_shape underline
+cursor_trail_decay 0.15 0.6
+cursor_shape block
 cursor_underline_thickness 4.0
-cursor #40f7ba
+# cursor #40f7ba
 shell_integration no-cursor
+
 
 detect_urls yes
 underline_hyperlinks always
+
 
 tab_bar_edge bottom
 tab_bar_style slant
@@ -43,3 +42,14 @@ tab_bar_margin_height 0.0 0.0
 
 
 map ctrl+q close_window
+map ctrl+v paste_from_clipboard
+
+symbol_map U+3040-U+309F,U+30A0-U+30FF,U+3000-U+303F,U+4E00-U+9FFF,U+3400-U+4DBF,U+FF00-U+FFEF Shippori Mincho
+include themes/noctalia.conf
+
+# Map all Devanagari (Hindi) characters to Tiro
+symbol_map U+0900-U+097F Tiro Devanagari Hindi
+
+
+
+
