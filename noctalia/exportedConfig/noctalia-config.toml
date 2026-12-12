@@ -14,36 +14,34 @@ tint_intensity = 0.549999987706542
 order = [ "InfoBar", "Main" ]
 
     [bar.InfoBar]
+    auto_hide = true
     background_opacity = 0.19999999552965164
     border = "tertiary"
     border_width = 2.0
     capsule = true
-    capsule_border = "tertiary_container"
+    capsule_border = "on_primary_container"
     capsule_border_width = 1.5
     capsule_fill = "primary_container"
-    capsule_foreground = "on_secondary_container"
-    capsule_opacity = 0.3999999910593033
+    capsule_foreground = "on_secondary"
+    capsule_opacity = 0.3499999921768904
     capsule_padding = 4.0
-    capsule_thickness = 0.6499999891966581
-    center = [ "workspaces", "settings" ]
-    compositor_blur = false
+    center = [ "temp", "settings", "cpu" ]
     enabled = true
-    end = [ "privacy", "tray" ]
+    end = [ "tray" ]
     font_family = "ESPACION"
     font_scale = 0.9099999871104956
     font_weight = 700
-    margin_edge = 4
-    margin_ends = 210
-    padding = 20
+    margin_edge = 5
+    margin_ends = 215
+    padding = 10
     position = "right"
     radius = 25
     reserve_space = false
     scale = 1.6000000163912773
     show_on_workspace_switch = false
-    smart_auto_hide = true
-    start = [ "wallhaven_2", "group:g2" ]
-    thickness = 50
-    widget_spacing = 10
+    start = [ "wallhaven_2", "group:g1", "group:g2", "privacy" ]
+    thickness = 60
+    widget_spacing = 8
 
         [bar.InfoBar.dead_zone.actions]
         scroll_down = "brightness-down"
@@ -52,7 +50,7 @@ order = [ "InfoBar", "Main" ]
         [[bar.InfoBar.capsule_group]]
         accordion = false
         accordion_direction = "end"
-        border = "tertiary_container"
+        border = "on_primary_container"
         border_width = 1.5
         enabled = true
         fill = "primary_container"
@@ -62,9 +60,22 @@ order = [ "InfoBar", "Main" ]
         opacity = 0.3999999761581421
         padding = 4.0
 
+        [[bar.InfoBar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "on_primary_container"
+        border_width = 1.5
+        enabled = true
+        fill = "primary_container"
+        foreground = "on_secondary"
+        id = "g1"
+        members = [ "shaders-bar", "settings_2" ]
+        opacity = 0.3499999940395355
+        padding = 4.0
+
     [bar.Main]
     auto_hide = true
-    background_opacity = 0.09999999776482582
+    background_opacity = 0.1099999975413084
     border = "secondary"
     border_width = 2.5
     capsule = true
@@ -77,7 +88,7 @@ order = [ "InfoBar", "Main" ]
     center = [ "group:g2", "color_picker", "workspaces", "widget" ]
     contact_shadow = true
     end = [ "date", "volume", "battery", "network" ]
-    font_family = "GoogleSansCode NF"
+    font_family = "ESPACION"
     font_scale = 1.1999999806284904
     font_weight = 600
     layer = "overlay"
@@ -145,7 +156,7 @@ width = 730
 [desktop_widgets]
 schema_version = 2
 widget_order = [
-    "desktop-widget-000000000000000e",
+    "desktop-widget-0000000000000014",
     "desktop-widget-000000000000000f",
     "desktop-widget-0000000000000010",
     "desktop-widget-0000000000000011",
@@ -270,10 +281,10 @@ widget_order = [
         wave_thickness = 0.9
 
     [desktop_widgets.widget.desktop-widget-000000000000000e]
-    box_height = 192.0
-    box_width = 312.0
-    cx = 192.0
-    cy = 252.0
+    box_height = 216.0
+    box_width = 360.0
+    cx = 228.0
+    cy = 888.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -281,7 +292,7 @@ widget_order = [
     type = "sysmon"
 
         [desktop_widgets.widget.desktop-widget-000000000000000e.settings]
-        background_opacity = 0.15
+        background_opacity = 0.18
         background_padding = 0
         background_radius = 24
         font_family = ""
@@ -294,6 +305,7 @@ widget_order = [
     box_width = 264.0
     cx = 168.0
     cy = 108.0
+    enabled = false
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -378,6 +390,22 @@ widget_order = [
         show_wave = false
         show_when_idle = true
 
+    [desktop_widgets.widget.desktop-widget-0000000000000014]
+    box_height = 168.0
+    box_width = 408.0
+    cx = 243.43359375
+    cy = 945.6640625
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "styrish/modernclock:clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000014.settings]
+        background = true
+        background_opacity = 0.15
+        background_radius = 24
+
 [dock]
 active_scale = 1.1000000163912773
 auto_hide = true
@@ -394,10 +422,13 @@ layer = "top"
 magnification_scale = 1.6000000089406967
 main_axis_padding = 15
 margin_edge = 10
-pinned = [ "sonora", "sidra", "ai.opencode.desktop", "dev.noctalia.luciole", "zen", "vesktop" ]
+pinned = [ "sonora", "ai.opencode.desktop", "dev.noctalia.luciole", "zen", "vesktop" ]
 radius = 24
 reserve_space = false
 show_dots = true
+
+[hot_corners.top_right]
+action = "window_switcher"
 
 [idle]
 pre_action_fade_seconds = 0
@@ -412,6 +443,7 @@ edge_smoothness = 0.2899999935179949
 fingerprint = false
 tint_intensity = 0.14999999664723873
 transition = [ "crt", "melt" ]
+transition_duration = 1400
 
 [lockscreen_widgets]
 enabled = true
@@ -419,11 +451,21 @@ schema_version = 2
 widget_order = [
     "lockscreen-widget-000000000000002a",
     "lockscreen-widget-0000000000000015",
-    "lockscreen-widget-0000000000000009",
-    "lockscreen-widget-0000000000000008",
-    "lockscreen-widget-000000000000002c",
-    "lockscreen-widget-000000000000000a",
     "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000034",
+    "lockscreen-widget-0000000000000035",
+    "lockscreen-widget-0000000000000009",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000031",
+    "lockscreen-widget-0000000000000008",
+    "lockscreen-widget-0000000000000033",
+    "lockscreen-widget-0000000000000032",
+    "lockscreen-widget-0000000000000007",
+    "lockscreen-widget-000000000000000a",
+    "lockscreen-widget-000000000000000e",
+    "lockscreen-widget-0000000000000030",
+    "lockscreen-widget-000000000000002c",
     "lockscreen-widget-000000000000001b",
     "lockscreen-widget-0000000000000005",
     "lockscreen-login-box@eDP-1",
@@ -437,25 +479,18 @@ widget_order = [
     "lockscreen-widget-0000000000000026",
     "lockscreen-widget-0000000000000027",
     "lockscreen-widget-0000000000000014",
-    "lockscreen-widget-0000000000000028",
-    "lockscreen-widget-000000000000000e",
-    "lockscreen-widget-0000000000000022",
-    "lockscreen-widget-0000000000000007",
     "lockscreen-widget-000000000000002b",
     "lockscreen-widget-000000000000002d",
     "lockscreen-widget-0000000000000029",
-    "lockscreen-widget-0000000000000003",
     "lockscreen-login-box@WAYLAND-1",
-    "lockscreen-widget-000000000000002e",
-    "lockscreen-widget-0000000000000002",
     "lockscreen-widget-0000000000000001",
-    "lockscreen-widget-000000000000002f"
+    "lockscreen-widget-0000000000000028"
 ]
 
     [lockscreen_widgets.grid]
     cell_size = 8
     major_interval = 4
-    visible = true
+    visible = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
     box_height = 196.0
@@ -537,10 +572,10 @@ widget_order = [
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 40.0
-    box_width = 1080.0
-    cx = 1039.11328125
-    cy = 877.2269287109375
+    box_height = 42.000335693359375
+    box_width = 1109.303466796875
+    cx = 1025.2196044921875
+    cy = 881.9851684570312
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -549,7 +584,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
         background = true
-        background_color = "on_surface"
+        background_color = "tertiary_container"
         background_opacity = 1.0
         background_padding = 0
         background_radius = 0
@@ -560,7 +595,7 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
     box_height = 40.0
     box_width = 736.0
-    cx = 418.56396484375
+    cx = 418.56402587890625
     cy = 683.3629150390625
     output = "eDP-1"
     placement_height = 1080.0
@@ -621,8 +656,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
     box_height = 416.0
     box_width = 1712.0
-    cx = 1167.3331298828125
-    cy = 1078.5511474609375
+    cx = 1175.9073486328125
+    cy = 1076.046875
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -637,8 +672,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
     box_height = 48.0
     box_width = 240.0
-    cx = 215.12039184570312
-    cy = 540.0
+    cx = 207.92855834960938
+    cy = 478.2329406738281
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -648,15 +683,15 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
         background = false
         color = "secondary"
-        font_family = "Architects Daughter"
+        font_family = "ESPACION"
         format = "{:%A, %d %b}"
         shadow = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
     box_height = 160.0
     box_width = 272.0
-    cx = 232.07142639160156
-    cy = 592.04931640625
+    cx = 223.92857360839844
+    cy = 540.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -667,17 +702,17 @@ widget_order = [
         background = false
         background_color = "shadow"
         background_opacity = 0.0
-        center_text = false
+        center_text = true
         color = "primary"
-        font_family = ""
+        font_family = "ESPACION"
         format = "{:%H:%M}"
         shadow = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
-    box_height = 736.0
-    box_width = 640.0
-    cx = 91.6583251953125
-    cy = 770.2825927734375
+    box_height = 735.3562622070312
+    box_width = 643.43603515625
+    cx = 90.0821533203125
+    cy = 771.42919921875
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -709,10 +744,10 @@ widget_order = [
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000000e]
-    box_height = 168.0
-    box_width = 400.0
-    cx = 347.098388671875
-    cy = 822.9102172851562
+    box_height = 167.49269104003906
+    box_width = 437.04150390625
+    cx = 346.5818176269531
+    cy = 836.75
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -723,7 +758,9 @@ widget_order = [
         background = false
         background_opacity = 1.0
         background_radius = 10
+        font_family = "Monocraft"
         hide_when_no_media = true
+        layout = "horizontal"
         shadow = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000013]
@@ -765,8 +802,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000015]
     box_height = 88.0
     box_width = 392.0
-    cx = 707.4735717773438
-    cy = 902.770751953125
+    cx = 707.4736328125
+    cy = 905.229248046875
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -918,8 +955,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000022]
     box_height = 56.0
     box_width = 336.0
-    cx = 720.0
-    cy = 962.5275268554688
+    cx = 701.1279296875
+    cy = 966.2958374023438
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -932,7 +969,7 @@ widget_order = [
         background_opacity = 0.14
         background_padding = 0
         background_radius = 0
-        color = "secondary_container"
+        color = "primary"
         description = "Welcome Back!"
         font_family = "Rouge Script"
         opacity = 0.7000000000000001
@@ -974,10 +1011,10 @@ widget_order = [
         title = ""
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000028]
-    box_height = 80.0
-    box_width = 320.0
-    cx = 620.90087890625
-    cy = 235.95191955566406
+    box_height = 32.0
+    box_width = 304.0
+    cx = 622.9617919921875
+    cy = 234.52328491210938
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -988,6 +1025,7 @@ widget_order = [
         background = false
         color = "secondary"
         description = "L    O    C    K    E    D"
+        font_family = "ESPACION"
         shadow = false
         title = ""
 
@@ -1088,41 +1126,120 @@ widget_order = [
         color = "primary"
         title = ""
 
-    [lockscreen_widgets.widget.lockscreen-widget-000000000000002e]
-    box_height = 96.0
-    box_width = 208.0
-    cx = 215.12039184570312
-    cy = 404.0
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000030]
+    box_height = 124.42868041992188
+    box_width = 200.42430114746094
+    cx = 265.03509521484375
+    cy = 866.03125
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = -0.2617993950843811
-    type = "weather"
+    type = "volume"
 
-        [lockscreen_widgets.widget.lockscreen-widget-000000000000002e.settings]
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000030.settings]
         background = false
-        background_color = "secondary"
-        background_opacity = 0.2
-        color = "primary"
+        fill_color = "primary"
+        font_family = "Monocraft"
+        shadow = true
+        track_color = "secondary"
 
-    [lockscreen_widgets.widget.lockscreen-widget-000000000000002f]
-    box_height = 56.0
-    box_width = 376.0
-    cx = 723.1589965820312
-    cy = 960.6038818359375
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000031]
+    box_height = 168.0
+    box_width = 272.0
+    cx = 214.89329528808594
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000031.settings]
+        background = false
+        background_color = "shadow"
+        background_opacity = 0.0
+        center_text = true
+        clock_style = "digital"
+        color = "primary_container"
+        font_family = "ESPACION"
+        format = "{:%H:%M}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000032]
+    box_height = 48.0
+    box_width = 240.0
+    cx = 202.1227569580078
+    cy = 478.2329406738281
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000032.settings]
+        background = false
+        color = "secondary_container"
+        font_family = "ESPACION"
+        format = "{:%A, %d %b}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000033]
+    box_height = 32.0
+    box_width = 304.0
+    cx = 616.0
+    cy = 234.52328491210938
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
     rotation = -0.2617993950843811
     type = "label"
 
-        [lockscreen_widgets.widget.lockscreen-widget-000000000000002f.settings]
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000033.settings]
         background = false
-        color = "tertiary"
-        description = "Welcome Back!"
-        font_family = "(A) Arslan Wessam B"
+        color = "tertiary_container"
+        description = "L    O    C    K    E    D"
+        font_family = "ESPACION"
         shadow = false
         title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000034]
+    box_height = 40.0
+    box_width = 216.0
+    cx = 717.496337890625
+    cy = 963.2709350585938
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000034.settings]
+        background = false
+        background_color = "tertiary"
+        color = "primary_container"
+        font_family = "DepartureMono Nerd Font Mono"
+        shadow = false
+        title = "H e l l o !"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000035]
+    box_height = 40.0
+    box_width = 216.0
+    cx = 722.539306640625
+    cy = 965.2279052734375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.2617993950843811
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000035.settings]
+        background = false
+        background_color = "tertiary"
+        color = "primary"
+        font_family = "DepartureMono Nerd Font Mono"
+        shadow = false
+        title = "H e l l o !"
 
 [notification]
 background_opacity = 0.6999999843537807
@@ -1154,6 +1271,16 @@ show_label = false
 [plugin_settings."noctalia/wallhaven"]
 api_key = "tyBm8bz1MpfCVIVayxYGBhZaOlQGrD31"
 
+[plugin_settings."styrish/modernclock"]
+date_font_color = "tertiary"
+date_font_size = 22
+date_letter_spacing = 2
+day_font_color = "hover"
+day_font_size = 75
+time_character = "✧"
+time_font_color = "tertiary"
+time_font_size = 28
+
 [plugin_settings."yuuto/arch-updater"]
 aur_helper = "paru"
 auto_check_hours = 1
@@ -1169,7 +1296,19 @@ update_mode = "background"
 
 [plugins]
 auto_update = "all"
-enabled = [ "noctalia/wallhaven", "nicomaure/agy", "yuuto/arch-updater", "cleboost/anilist", "fel/ocr", "h465855hgg/lyrics" ]
+enabled = [
+    "noctalia/wallhaven",
+    "nicomaure/agy",
+    "yuuto/arch-updater",
+    "cleboost/anilist",
+    "fel/ocr",
+    "h465855hgg/lyrics",
+    "styrish/modernclock",
+    "barrulus/umbriel-shaders",
+    "0rz0rz0rz/umbriel-settings",
+    "samxu29/umbriel-scratchpad",
+    "h465855hgg/cursor-effects"
+]
 
     [[plugins.source]]
     kind = "git"
@@ -1193,14 +1332,19 @@ clipboard_auto_paste = "ctrl_v"
 clipboard_enabled = false
 clipboard_keep_from_closed_apps = false
 corner_radius_scale = 1.2000000178813934
-font_family = "GoogleSansCode NFM SemiBold"
+font_family = "Monaspace Krypton NF SemiBold"
 input_borders = false
 lang = "en"
 launch_apps_custom_command = "uwsm app -- $CMD"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
 password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
 time_format = "{:%H:%M:%S}"
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
     [shell.animation]
     speed = 1.3000000193715096
@@ -1285,20 +1429,22 @@ time_format = "{:%H:%M:%S}"
     direction = "down_right"
 
 [theme]
-builtin = "Rosé Pine"
-community_palette = "Mizuki-Akiyama"
+builtin = "Tokyo-Night"
+community_palette = "Spiderman"
 custom_palette = "yhwach-10-vib"
 mode = "dark"
-pure_black_dark = false
+pure_black_dark = true
 shell_mode = "dark"
-source = "community"
-wallpaper_scheme = "soft"
+source = "builtin"
+wallpaper_scheme = "vibrant"
 
     [theme.templates]
-    builtin_ids = [ "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
+    builtin_ids = [ "cava", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "niri", "qt", "umbriel" ]
     community_ids = [
         "sidra",
         "sonora",
+        "zen-browser",
+        "blender",
         "micro",
         "obsidian",
         "vscode",
@@ -1309,8 +1455,11 @@ wallpaper_scheme = "soft"
         "seanime",
         "slot-beauty-icons",
         "cosmic",
-        "hyprtoolkit"
+        "eza"
     ]
+
+        [theme.templates.user]
+        ballpaper_ui = { input_path = "/home/skand/.config/ballpaper/noctalia-ui.template.json", output_path = "/home/skand/.config/ballpaper/noctalia-ui.json" }
 
 [wallpaper]
 directory = "/home/skand/Pictures/WALLPAPERS"
@@ -1321,20 +1470,20 @@ transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 50
+    interval_seconds = 80
     recursive = false
 
     [wallpaper.default]
-    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 5.png"
+    path = "/home/skand/Pictures/WALLPAPERS/REZERO 3.png"
 
     [wallpaper.last]
-    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 5.png"
+    path = "/home/skand/Pictures/WALLPAPERS/REZERO 3.png"
 
     [wallpaper.monitors.WAYLAND-1]
     path = "/home/skand/Pictures/WALLPAPERS/KURUMI 4.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/skand/Pictures/WALLPAPERS/AIZEN 5.png"
+    path = "/home/skand/Pictures/WALLPAPERS/REZERO 3.png"
 
     [wallpaper.monitors.winit]
     path = "/home/skand/Pictures/WALLPAPERS/INOUE 3.png"
@@ -2372,12 +2521,6 @@ transition_on_startup = true
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    community_palette = "Mizuki-Akiyama"
-    palette_source = "community"
-    path = "/home/skand/Pictures/WALLPAPERS/RYUKKO 1.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
     community_palette = "Mine"
     palette_source = "community"
     path = "/home/skand/Pictures/WALLPAPERS/GetsugaMoon.png"
@@ -3014,12 +3157,6 @@ transition_on_startup = true
     wallpaper_scheme = "faithful"
 
     [[wallpaper.favorite]]
-    community_palette = "Heartbox"
-    palette_source = "community"
-    path = "/home/skand/Pictures/WALLPAPERS/ULTAKILL 1.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/skand/Pictures/WALLPAPERS/KURISU 8.png"
     theme_mode = "dark"
@@ -3157,6 +3294,48 @@ transition_on_startup = true
     theme_mode = "dark"
     wallpaper_scheme = "dysfunctional"
 
+    [[wallpaper.favorite]]
+    community_palette = "Heartbox"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/ULTRAKILL 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Inabakumori"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/SAO 2.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    community_palette = "Horizon"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/MIKU 18.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Dracula"
+    palette_source = "builtin"
+    path = "/home/skand/Pictures/WALLPAPERS/MADOKA 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/SAO 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    community_palette = "Mizuki-Akiyama"
+    palette_source = "community"
+    path = "/home/skand/Pictures/WALLPAPERS/RYUKO 1.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/skand/Pictures/WALLPAPERS/RYUKO 3.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "dysfunctional"
+
 [widget.bar]
 scale = 1.05
 type = "nicomaure/agy:bar"
@@ -3166,6 +3345,12 @@ type = "nicomaure/agy:bar"
 
 [widget.battery]
 show_tooltip = true
+
+[widget.cpu]
+color = "primary"
+font_family = "Iosevka Nerd Font"
+highlight_color = "secondary"
+icon_color = "primary"
 
 [widget.media]
 font_family = "Cinzel"
@@ -3178,22 +3363,45 @@ type = "fel/ocr:ocr"
 type = "fel/ocr:ocr"
 
 [widget.privacy]
+active_color = "error_container"
 color = "error"
 hide_inactive = true
 icon_color = "error"
 icon_spacing = 3
 
 [widget.settings]
-icon_color = "error_container"
+icon_color = "on_primary_container"
+
+[widget.settings_2]
+type = "0rz0rz0rz/umbriel-settings:settings"
+
+[widget.shaders-bar]
+color = "tertiary"
+type = "barrulus/umbriel-shaders:shaders-bar"
+
+[widget.temp]
+color = "primary"
+font_family = "Iosevka"
+highlight_color = "secondary"
+icon_color = "primary"
 
 [widget.tracker]
 glyph = "brand-youtube"
 type = "cleboost/anilist:tracker"
 
+[widget.tray]
+color = "tertiary"
+glyph = "arrow-move-up"
+glyph_position = "after"
+peek = true
+peek_delay_ms = 125
+scale = 0.9000000000000001
+
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallhaven_2]
+color = "tertiary"
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallpaper.actions]

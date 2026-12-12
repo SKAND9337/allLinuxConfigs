@@ -1160,7 +1160,7 @@ pure_black_dark = false
 shell_mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "vibrant"
-
+	
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
