@@ -1,6 +1,5 @@
 # Migrated from Niri. See https://docs.noctalia.dev/umbriel/
-
-
+# --------------------------------------------------------------------------------------------------------------------------------------------
 [general]
 show_cheatsheet = false
 autostart = [
@@ -9,6 +8,7 @@ autostart = [
     "/usr/bin/noctalia -d",
     "vesktop",
     "clipse --listen",
+	"kitty -1 --start-as=hidden",
 ]
 
 
@@ -25,13 +25,11 @@ GDK_WAYLAND_DISABLE = "ext_background_effect_manager_v1"
 layout = "us"
 numlock_toggle = true
 
-
 [input.mouse]
 sensitivity = -0.345
 natural_scroll = false
 accel_profile = "adaptive"
 scroll_button = "MouseMiddle"
-
 
 [input.touchpad]
 tap = true
@@ -42,7 +40,6 @@ disable_while_typing = false
 scroll_method = "two_finger"
 tap_and_drag = true
 tap_button_map = "left_right_middle"
-
 
 [input.focus]
 follows_mouse_max_scroll = 0.0
@@ -68,7 +65,6 @@ center_focused = "on_overflow"
 
 [[workspace]]
 name = "α"
-
 
 [[workspace]]
 name = "β"
@@ -157,6 +153,7 @@ opacity = 0.9
 [[window_rule]]
 match.app_id = "hisaab"
 border_width = 3
+blur_optimized = true
 default_floating = true
 default_floating_size_px = { width = 460, height = 650 }
 
@@ -173,7 +170,6 @@ default_floating_size_px = { width = 1520, height = 985 }
 [[window_rule]]
 match.app_id = "^vesktop$"
 default_workspace = "α"
-default_floating = true
 default_maximize_to_edges = true
 
 # Match the initial folder title to maximize the window on open.
@@ -230,6 +226,13 @@ blur_optimized = false
 blur_popups = true
 blur_ignore_alpha = 0.1
 
+[[layer_rule]]
+match.namespace = "^emberpp$"
+blur = true
+dim_behind = 0.4
+blur_optimized = true
+blur_ignore_alpha = 1.0   # Not having this adds weird corner borders to the layer so just leave it in
+
 
 [animation]
 enabled = true
@@ -237,12 +240,12 @@ duration_ms = 170
 curve = "easeout"
 
 [animation.windows_move]
-enabled = false
-curve = "spring:1,800"
+enabled = true
+curve = "spring:2,1400"
 
 [animation.windows_resize]
 enabled = true
-curve = "spring:2,1150"
+curve = "spring:1,1150"
 
 [animation.dialogs]
 enabled = true
@@ -254,8 +257,8 @@ dim = 0.0
 
 [animation.layers]
 enabled = true
-curve = "elastic"
-duration_ms = 270
+curve = "ease"
+duration_ms = 130
 
 [animation.windows_drag]
 physics = true
@@ -263,15 +266,9 @@ stiffness = 265.0
 damping = 12.0
 coupling = 50.0
 
-[animation.scratchpad]
-enabled = true
-curve = "elastic"
-dim = 0.55
-duration_ms = 810
-
 [animation.overview]
 curve = "ease"
-duration_ms = 175
+duration_ms = 145
 enabled = true
 workspace_curve = "ease"
 
@@ -303,8 +300,8 @@ hide_when_empty = true
 "Mod+Shift+W" = { action = "spawn ballpaper --layer", repeat=false }
 
 # App Launchers
-"Ctrl+Shift+Escape" = "spawn kitty -e btop"
-"Ctrl+Alt+T" = "spawn kitty"
+"Ctrl+Shift+Escape" = "spawn kitty -1 -e btop"
+"Ctrl+Alt+T" = "spawn kitty -1"
 "Ctrl+Alt+G" = "spawn ghostty"
 "Mod+E" = "spawn luciole"
 "Ctrl+Space" = "spawn rofi -show drun"
@@ -314,8 +311,8 @@ hide_when_empty = true
 "Mod+D" = "spawn vesktop"
 "Mod+Shift+S" = "spawn spotify"
 "XF86Calculator" = "spawn hisaab"
-"Mod+V" = "spawn kitty --class clipse -e clipse"
-"Mod+Period" = "spawn emote"
+"Mod+V" = "spawn kitty -1 --class clipse -e clipse"
+"Mod+Period" = { action = "spawn emberpp --toggle --method=paste", repeat = false }
 "Mod+Shift+K" = "spawn ~/.local/bin/kanjipad-toggle"
 "Ctrl+M" = "spawn voxtype record toggle"
 "Ctrl+Shift+B" = "spawn opencode"
@@ -402,8 +399,10 @@ hide_when_empty = true
 "XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked=true }
 
 
-[include.optional]
-files = ["noctalia-shaders.toml", "noctalia.toml"]
-
 [effects]
 cursor = ""
+
+
+# --------------------------------------------------------------------------------------------------------------------------------------------
+[include.optional]
+files = ["noctalia-shaders.toml", "noctalia.toml"]
