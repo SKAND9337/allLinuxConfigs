@@ -142,7 +142,7 @@ opacity = 0.6
 
 [[window_rule]]
 match.app_id = "clipse"
-blur_optimized = false
+blur_optimized = true
 default_floating = true
 default_floating_size_px = { width = 890, height = 630 }
 
@@ -241,7 +241,7 @@ curve = "easeout"
 
 [animation.windows_move]
 enabled = true
-curve = "spring:2,1400"
+curve = "spring:2,3400"
 
 [animation.windows_resize]
 enabled = true
