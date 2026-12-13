@@ -1,5 +1,5 @@
 #!/bin/sh
-# This process and both folder requests share the scratchpad's private D-Bus.
+# Luciole and the follow-up folder requests share the scratchpad's private D-Bus.
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_CONFIG_HOME="$config_home/umbriel/luciole-scratchpad"
@@ -53,9 +53,10 @@ for source_root, target_root, filenames in (
             shutil.copy2(source_file, destination)
 PY
 
-luciole "$HOME/Pictures/WALLPAPERS" &
+luciole "$HOME/Pictures/Screenshots" &
 luciole_pid=$!
 if gdbus wait --session --timeout=5 dev.noctalia.luciole; then
-    env -u XDG_ACTIVATION_TOKEN luciole "$HOME/Pictures/Screenshots"
+    env -u XDG_ACTIVATION_TOKEN luciole "$HOME/Pictures/PFPs"
+    env -u XDG_ACTIVATION_TOKEN luciole "$HOME/Pictures/WALLPAPERS"
 fi
 wait "$luciole_pid"
