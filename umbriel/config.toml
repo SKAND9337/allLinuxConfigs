@@ -8,7 +8,6 @@ autostart = [
     "/usr/bin/noctalia -d",
     "vesktop",
     "clipse --listen",
-	"kitty -1 --start-as=hidden",
 ]
 
 
@@ -128,12 +127,19 @@ default_floating = true
 
 [[window_rule]]
 match.app_id = "VSCode"
-opacity = 0.80
+opacity = 0.85
 blur = true
 
 [[window_rule]]
 match.app_id = "sonora"
 blur_optimized = true
+default_scratchpad = "sonora"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "Spotify"
+blur_optimized = true
+default_scratchpad = "sonora"
 default_floating = true
 
 [[window_rule]]
@@ -149,6 +155,7 @@ default_floating_size_px = { width = 890, height = 630 }
 [[window_rule]]
 match.app_id = "zen"
 opacity = 0.9
+blur = true
 
 [[window_rule]]
 match.app_id = "hisaab"
@@ -172,10 +179,10 @@ match.app_id = "^vesktop$"
 default_workspace = "α"
 default_maximize_to_edges = true
 
-# Match the initial folder title to maximize the window on open.
+# Maximize on open for any of the scratchpad's launch folders.
 [[window_rule]]
 match.app_id = '^dev[.]noctalia[.]luciole$'
-match.title = '^(WALLPAPERS|Screenshots) - Luciole$'
+match.title = '^(Screenshots|PFPs|WALLPAPERS) - Luciole$'
 default_maximize_to_edges = true
 
 [[window_rule]]
@@ -230,8 +237,8 @@ blur_ignore_alpha = 0.1
 match.namespace = "^emberpp$"
 blur = true
 dim_behind = 0.4
-blur_optimized = true
-blur_ignore_alpha = 1.0   # Not having this adds weird corner borders to the layer so just leave it in
+blur_optimized = false
+blur_ignore_alpha = 0.4 # Skip the transparent corners and keep the glass interior in the blur mask.
 
 
 [animation]
@@ -298,10 +305,11 @@ hide_when_empty = true
 [keybinds]
 # TESTING
 "Mod+Shift+W" = { action = "spawn ballpaper --layer", repeat=false }
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
 
 # App Launchers
-"Ctrl+Shift+Escape" = "spawn kitty -1 -e btop"
-"Ctrl+Alt+T" = "spawn kitty -1"
+"Ctrl+Shift+Escape" = "spawn kitty -e btop"
+"Ctrl+Alt+T" = "spawn kitty"
 "Ctrl+Alt+G" = "spawn ghostty"
 "Mod+E" = "spawn luciole"
 "Ctrl+Space" = "spawn rofi -show drun"
@@ -311,7 +319,7 @@ hide_when_empty = true
 "Mod+D" = "spawn vesktop"
 "Mod+Shift+S" = "spawn spotify"
 "XF86Calculator" = "spawn hisaab"
-"Mod+V" = "spawn kitty -1 --class clipse -e clipse"
+"Mod+V" = "spawn kitty --class clipse -e clipse"
 "Mod+Period" = { action = "spawn emberpp --toggle --method=paste", repeat = false }
 "Mod+Shift+K" = "spawn ~/.local/bin/kanjipad-toggle"
 "Ctrl+M" = "spawn voxtype record toggle"
