@@ -3,11 +3,13 @@
 [general]
 show_cheatsheet = false
 autostart = [
+    "sh -c 'if [ -x /usr/bin/xbps-query ]; then exec pipewire; fi'",
     "gsettings set org.gnome.desktop.interface icon-theme Slot-Beauty-Dark-Icons-V-2-Noctalia",
     "easyeffects -w --service-mode",
     "/usr/bin/noctalia -d",
     "vesktop",
     "clipse --listen",
+    "ballpaperd",
 ]
 
 
@@ -25,7 +27,7 @@ layout = "us"
 numlock_toggle = true
 
 [input.mouse]
-sensitivity = -0.345
+sensitivity = -0.45
 natural_scroll = false
 accel_profile = "adaptive"
 scroll_button = "MouseMiddle"
@@ -56,7 +58,6 @@ hide_when_typing = true
 mode = "scrolling"
 gap = 13
 
-
 [layout.scrolling]
 default_extent_fraction = 0.865
 center_focused = "on_overflow"
@@ -74,16 +75,14 @@ zoom = 0.43
 close_buttons = false
 background_blur = true
 
+
 [appearance]
 prefer_no_csd = true
 border_width = 2
-# outer_border_width = 7
 corner_radius = 9
-
 
 [appearance.title_bar]
 mode = "off"
-
 
 [appearance.blur]
 optimized = true
@@ -94,9 +93,7 @@ noise = 0.022
 brightness = 1.0
 contrast = 1.12
 
-
 [appearance.tab_bar]
-style = "titles"
 position = "bottom"
 height = 26
 font = "Espacion 16"
@@ -106,7 +103,6 @@ corner_radius = 6
 title_align = "left"
 padding = 24
 hide_when_single = true
-
 
 [appearance.shadow]
 enabled = true
@@ -179,12 +175,6 @@ match.app_id = "^vesktop$"
 default_workspace = "α"
 default_maximize_to_edges = true
 
-# Maximize on open for any of the scratchpad's launch folders.
-[[window_rule]]
-match.app_id = '^dev[.]noctalia[.]luciole$'
-match.title = '^(Screenshots|PFPs|WALLPAPERS) - Luciole$'
-default_maximize_to_edges = true
-
 [[window_rule]]
 match.app_id = '^dev[.]noctalia[.]luciole$'
 match.is_scratchpad = true
@@ -203,6 +193,11 @@ blur = true
 blur_client_requests = false
 opacity = 0.6
 blur_ignore_alpha = 0.25
+
+[[window_rule]]
+match.app_id = "Luciole"
+default_floating = true
+default_floating_size = { width = 1.0, height = 1.0 }
 
 [[window_rule]]
 match.app_id = "flameshot"
@@ -238,7 +233,7 @@ match.namespace = "^emberpp$"
 blur = true
 dim_behind = 0.4
 blur_optimized = false
-blur_ignore_alpha = 0.4 # Skip the transparent corners and keep the glass interior in the blur mask.
+blur_ignore_alpha = 0.4 
 
 
 [animation]
@@ -280,6 +275,9 @@ enabled = true
 workspace_curve = "ease"
 
 
+[effects]
+in_capture = true # show shader effects in recordings and screenshots
+
 [hot_corners.top_left]
 action = "overview-toggle spread"
 enabled = true
@@ -300,6 +298,7 @@ hide_when_empty = true
 name = "ss/wp"
 spawn_when_empty = 'dbus-run-session -- sh "$HOME/.config/umbriel/ss-wp-luciole.sh"'
 hide_when_empty = true
+capture_launches = false
 
 
 [keybinds]
@@ -315,7 +314,7 @@ hide_when_empty = true
 "Ctrl+Space" = "spawn rofi -show drun"
 "Mod+Ctrl+U" = "spawn ~/.local/bin/free-dictionary-rofi.py"
 "Mod+Shift+U" = "spawn ~/.local/bin/urban-rofi"
-"Mod+F" = "spawn zen-browser"
+"Mod+F" = "spawn zen || zen-browser"
 "Mod+D" = "spawn vesktop"
 "Mod+Shift+S" = "spawn spotify"
 "XF86Calculator" = "spawn hisaab"
@@ -354,8 +353,10 @@ hide_when_empty = true
 "Pause" = "spawn noctalia msg 'panel-toggle session'"
 
 # Screenshots
-"Print" = { action = "spawn noctalia msg screenshot-fullscreen --annotate", allow_when_locked=true }
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen --annotate --no-save-to-file", allow_when_locked=true }
 "Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", allow_when_locked=true }
+# "Print" = { action = "screenshot-region", repeat = false }
+# "Mod+Print" = { action = "screenshot-output", repeat = false }
 
 # Focus & Movement
 "Mod+Left" = "window-focus-left"
@@ -390,8 +391,8 @@ hide_when_empty = true
 # Mouse Bindings
 "Shift+MouseForward" = "window-focus-right"
 "Shift+MouseBack" = "window-focus-left"
-"Mod+MouseForward" = "workspace-next"
-"Mod+MouseBack" = "workspace-previous"
+"Mod+MouseForward" = "workspace-previous"
+"Mod+MouseBack" = "workspace-next"
 
 # Media & Hardware Controls
 "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked=true }
@@ -406,9 +407,6 @@ hide_when_empty = true
 "XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked=true }
 "XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked=true }
 
-
-[effects]
-cursor = ""
 
 
 # --------------------------------------------------------------------------------------------------------------------------------------------
