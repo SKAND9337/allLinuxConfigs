@@ -31,7 +31,7 @@
   --background-image: url(https://i.pinimg.com/736x/81/80/8e/81808e28dadfdfb531dff9bb4536d976.jpg);
   --background-attachment: fixed;
   --background-filter:
-    saturate(calc(var(--saturation-factor, 1))) brightness(1.85);
+    saturate(calc(var(--saturation-factor, 1))) brightness(2.2) contrast(0.8);
   /* USER POPOUT BACKGROUND */
   --user-popout-image: var(--background-image);
   --user-popout-attachment: var(--background-attachment);
