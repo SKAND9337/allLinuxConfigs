@@ -54,9 +54,14 @@ follows_focus = false
 hide_when_typing = true
 
 
+[output.eDP-1]
+screen_effect = "vibrant"
+
+
 [layout]
 mode = "scrolling"
 gap = 13
+# mode = "master"
 
 [layout.scrolling]
 default_extent_fraction = 0.865
@@ -86,8 +91,8 @@ mode = "off"
 
 [appearance.blur]
 optimized = true
-passes = 3
 radius = 4
+passes = 3
 saturation = 1.15
 noise = 0.022
 brightness = 1.0
@@ -124,6 +129,11 @@ default_floating = true
 [[window_rule]]
 match.app_id = "VSCode"
 opacity = 0.85
+blur = true
+
+[[window_rule]]
+match.app_id = "Cosmic"
+opacity = 0.9
 blur = true
 
 [[window_rule]]
@@ -205,7 +215,6 @@ default_floating = true
 
 [[window_rule]]
 match.app_id = "dev.noctalia.Noctalia"
-opacity = 0.75
 blur_optimized = false
 default_floating = true
 default_floating_size_px = { width = 1440, height = 970 }
@@ -233,7 +242,7 @@ match.namespace = "^emberpp$"
 blur = true
 dim_behind = 0.4
 blur_optimized = false
-blur_ignore_alpha = 0.4 
+blur_ignore_alpha = 0.2 
 
 
 [animation]
@@ -259,8 +268,8 @@ dim = 0.0
 
 [animation.layers]
 enabled = true
-curve = "ease"
-duration_ms = 130
+curve = "linear"
+duration_ms = 80
 
 [animation.windows_drag]
 physics = true
@@ -277,6 +286,11 @@ workspace_curve = "ease"
 
 [effects]
 in_capture = true # show shader effects in recordings and screenshots
+
+[effects.preset.vibrant]
+kind = "screen"
+shader = "/home/skand/SKAND/vibrant.glsl"
+
 
 [hot_corners.top_left]
 action = "overview-toggle spread"
@@ -305,6 +319,8 @@ capture_launches = false
 # TESTING
 "Mod+Shift+W" = { action = "spawn ballpaper --layer", repeat=false }
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Mod+Ctrl+KP_Add" = "zoom-in"
+"Mod+Ctrl+KP_Subtract" = "zoom-reset"
 
 # App Launchers
 "Ctrl+Shift+Escape" = "spawn kitty -e btop"
@@ -321,7 +337,6 @@ capture_launches = false
 "Mod+V" = "spawn kitty --class clipse -e clipse"
 "Mod+Period" = { action = "spawn emberpp --toggle --method=paste", repeat = false }
 "Mod+Shift+K" = "spawn ~/.local/bin/kanjipad-toggle"
-"Ctrl+M" = "spawn voxtype record toggle"
 "Ctrl+Shift+B" = "spawn opencode"
 "Mod+Ctrl+Down" = "window-modify-primary-extent -0.05"
 "Mod+Ctrl+Up" = "window-modify-primary-extent +0.05"
